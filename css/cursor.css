@@ -1,0 +1,37 @@
+/* Proof of Flight · css/cursor.css · the game cursor (a paper-glider pointer and the in-flight steering reticle) */
+
+/* Three cursors, each an inline SVG (data: URI, no other host) with a native keyword behind it should the image
+   not load. SVG draws sharp at any device pixel ratio, so no image-set is needed. Touch screens draw no cursor,
+   so none of this changes them. This file loads after game.css and overrides its cursor rules with the same or
+   higher specificity.
+     arrow   the title's paper plane (index.html .pf-title-mark) turned to point up and left: ink wing, slate keel,
+             a paper outline so it reads on light panels and on the bright sky; hotspot 3 3, its tip
+     point   the same plane in the game's teal with a paper trail behind it, for anything that takes a click;
+             hotspot 3 3
+     aim     the steering reticle while flying (html.pf-flying, set by input.js in the dive and in play): a paper
+             ring with four ticks over a soft ink halo and a dot at the centre, 30 px, hotspot 15 15. In mouse mode
+             the glider steers toward the point under it (PF.camera.pointerToCorridor). */
+:root {
+  --pf-cur-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3L7.6 28.1L11.9 15.9L22.8 18Z' fill='none' stroke='%23f7f7f4' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M3 3L7.6 28.1L11.9 15.9Z' fill='%231f2328'/%3E%3Cpath d='M3 3L11.9 15.9L22.8 18Z' fill='%2357606a'/%3E%3Cpath d='M3 3L11.9 15.9' stroke='%23f7f7f4' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 3, default;
+  --pf-cur-point: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 22.5C18 26 22 28.5 29 28.6' fill='none' stroke='%23f7f7f4' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M16 22.5C18 26 22 28.5 29 28.6' fill='none' stroke='%231f2328' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='2.6 2.4'/%3E%3Cpath d='M3 3L7.6 28.1L11.9 15.9L22.8 18Z' fill='none' stroke='%23f7f7f4' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M3 3L7.6 28.1L11.9 15.9Z' fill='%231d5f66'/%3E%3Cpath d='M3 3L11.9 15.9L22.8 18Z' fill='%2312454a'/%3E%3Cpath d='M3 3L11.9 15.9' stroke='%23f7f7f4' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 3, pointer;
+  --pf-cur-aim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%231f2328' stroke-opacity='.55' stroke-width='3.6' stroke-linecap='round'%3E%3Ccircle cx='15' cy='15' r='9'/%3E%3Cpath d='M15 6L15 2M24 15L28 15M15 24L15 28M6 15L2 15'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f7f7f4' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='15' cy='15' r='9'/%3E%3Cpath d='M15 6L15 2M24 15L28 15M15 24L15 28M6 15L2 15'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='2.6' fill='%231f2328'/%3E%3Ccircle cx='15' cy='15' r='1.6' fill='%23f7f7f4'/%3E%3C/svg%3E") 15 15, crosshair;
+}
+
+/* menus, dialogs, pause and the end: the plane arrow (game.css sets auto on the title's children) */
+html, body, #pf-title > * { cursor: var(--pf-cur-arrow); }
+
+/* anything that takes a click: the pointer plane (the whole title starts a run on a click, as in game.css) */
+#pf-title, button, a[href], [role="button"], label, select, summary,
+input[type="checkbox"], input[type="radio"], input[type="range"],
+.pf-btn, .pf-menu button, .pf-btn-icon, .pf-select, .pf-seg-opt input, .pf-set-toggle, .pf-set-toggle input,
+.pf-console, #pf-btn-pause, #pf-btn-boost { cursor: var(--pf-cur-point); }
+button:disabled, [aria-disabled="true"] { cursor: var(--pf-cur-arrow); }
+/* text entry keeps the text caret */
+input[type="text"], input[type="search"], textarea, [contenteditable="true"] { cursor: text; }
+/* game.css shows progress on the title and its menu until boot.js has wired them (html.pf-booting); its rules
+   there are more specific than the ones above, so they still win */
+
+/* flying: the reticle over the scene and the HUD, the pointer plane over the HUD's buttons and links
+   (replaces game.css's cursor: none for the same selectors) */
+html.pf-flying, html.pf-flying body, html.pf-flying #pf-canvas, html.pf-flying #pf-ui { cursor: var(--pf-cur-aim); }
+html.pf-flying button, html.pf-flying a, html.pf-flying [role="button"] { cursor: var(--pf-cur-point); }

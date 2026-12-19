@@ -1,0 +1,1692 @@
+[
+  {
+    "file": "pickup.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/coin.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/coin.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.283787,
+    "peakDb": -0.99,
+    "category": "pickup",
+    "description": "Game pickup sound: the 3D Platformer kit's coin collect chime (coin.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 12515,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 204
+    },
+    "processing": "byte-identical copy of library/platformer-coin.mp3 (dual-mono stereo source (L=R) folded to mono; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+10.48 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/platformer-coin.mp3"
+  },
+  {
+    "file": "bugbreak.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/break.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/break.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.417959,
+    "peakDb": -0.99,
+    "category": "explosion",
+    "description": "Game bug-break sound: the 3D Platformer kit's brick break (break.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18432,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 47
+    },
+    "processing": "byte-identical copy of library/platformer-break.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+1.21 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/platformer-break.mp3"
+  },
+  {
+    "file": "fail.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/fall.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/fall.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.13932,
+    "peakDb": -1.01,
+    "category": "other",
+    "description": "Game fail cue: the 3D Platformer kit's falling-platform sound (fall.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 6144,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "byte-identical copy of library/platformer-fall.mp3 (mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.40 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/platformer-fall.mp3"
+  },
+  {
+    "file": "shoot.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/blaster.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 1.339456,
+    "peakDb": -1.02,
+    "category": "weapon",
+    "description": "Game shoot sound: the FPS kit's blaster shot (blaster.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 59070,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 881
+    },
+    "processing": "byte-identical copy of library/fps-blaster.mp3 (dual-mono stereo source (L=R) folded to mono; leading silence below -50 dBFS trimmed (27 samples, 0.6 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-1.88 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-blaster.mp3"
+  },
+  {
+    "file": "bugpop.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_destroy.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_destroy.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 1.0,
+    "peakDb": -1.02,
+    "category": "explosion",
+    "description": "Game bug-pop sound: the FPS kit's enemy destroyed burst (enemy_destroy.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 44100,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 875
+    },
+    "processing": "byte-identical copy of library/fps-enemy_destroy.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.38 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-enemy_destroy.mp3"
+  },
+  {
+    "file": "hurt.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_hurt.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_hurt.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.146281,
+    "peakDb": -0.97,
+    "category": "hit",
+    "description": "Game hurt sound: the FPS kit's enemy hit (enemy_hurt.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 6451,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 508
+    },
+    "processing": "byte-identical copy of library/fps-enemy_hurt.mp3 (mono source; leading silence below -50 dBFS trimmed (7 samples, 0.2 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-5.36 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-enemy_hurt.mp3"
+  },
+  {
+    "file": "ui.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/weapon_change.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/weapon_change.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.414104,
+    "peakDb": -1.07,
+    "category": "ui",
+    "description": "Game UI click: the FPS kit's weapon switch click (weapon_change.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18262,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 217
+    },
+    "processing": "byte-identical copy of library/fps-weapon_change.mp3 (dual-mono stereo source (L=R) folded to mono; resampled 96000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (23 samples, 0.5 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.86 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-weapon_change.mp3"
+  },
+  {
+    "file": "engine.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/engine.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/engine.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 8.0,
+    "peakDb": -3.02,
+    "category": "engine",
+    "description": "Game engine loop: the Racing kit's car engine loop (engine.ogg).",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 352800,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 911
+    },
+    "processing": "byte-identical copy of library/racing-engine.mp3 (stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (-1.78 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "loopPoints": {
+      "start": 0.019478,
+      "end": 7.982971,
+      "startSample": 859,
+      "endSample": 352049,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.082)"
+    },
+    "libraryFile": "library/racing-engine.mp3"
+  },
+  {
+    "file": "impact.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/impact.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/impact.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 0.654127,
+    "peakDb": -0.98,
+    "category": "hit",
+    "description": "Game impact sound: the Racing kit's vehicle collision impact (impact.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 28847,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1152
+    },
+    "processing": "byte-identical copy of library/racing-impact.mp3 (dual-mono stereo source (L=R) folded to mono; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.43 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header); 20 zero samples (0.5 ms) appended at the end so the MP3 header's gapless padding is exact (works around ffmpeg capping it at one frame))",
+    "libraryFile": "library/racing-impact.mp3"
+  },
+  {
+    "file": "ambience.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/ambience.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/ambience.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 63.042177,
+    "peakDb": -2.97,
+    "category": "ambience",
+    "description": "Game ambience loop: the City Builder kit's background ambience bed (ambience.ogg).",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 2780160,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "byte-identical copy of library/city-ambience.mp3 (stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+3.58 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "loopPoints": {
+      "start": 0.020408,
+      "end": 62.999728,
+      "startSample": 900,
+      "endSample": 2778288,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.167)"
+    },
+    "libraryFile": "library/city-ambience.mp3"
+  },
+  {
+    "file": "gate.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-a.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-a.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -0.97,
+    "category": "build",
+    "description": "Game gate sound: the City Builder kit's building placement thud, variation A (placement-a.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "byte-identical copy of library/city-placement-a.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.53 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-placement-a.mp3"
+  },
+  {
+    "file": "era.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-match.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-match.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.194739,
+    "peakDb": -0.99,
+    "category": "chime",
+    "description": "Game era chime: the Match-3 kit's match chime (tile-match.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 8588,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 675
+    },
+    "processing": "byte-identical copy of library/match3-tile-match.mp3 (mono source; leading silence below -50 dBFS trimmed (1 samples, 0.0 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.36 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/match3-tile-match.mp3"
+  },
+  {
+    "file": "gate-b.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-b.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-b.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -0.98,
+    "category": "build",
+    "description": "Game gate sound, round-robin B: the City Builder kit's building placement thud, variation B (placement-b.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "byte-identical copy of library/city-placement-b.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.41 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-placement-b.mp3"
+  },
+  {
+    "file": "gate-c.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-c.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-c.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -1.03,
+    "category": "build",
+    "description": "Game gate sound, round-robin C: the City Builder kit's building placement thud, variation C (placement-c.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "byte-identical copy of library/city-placement-c.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.68 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-placement-c.mp3"
+  },
+  {
+    "file": "gate-d.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-d.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-d.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.120454,
+    "peakDb": -1.0,
+    "category": "build",
+    "description": "Game gate sound, round-robin D: the City Builder kit's building placement thud, variation D (placement-d.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 5312,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 495
+    },
+    "processing": "byte-identical copy of library/city-placement-d.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.45 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-placement-d.mp3"
+  },
+  {
+    "file": "miss.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-a.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/removal-a.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.445147,
+    "peakDb": -1.01,
+    "category": "build",
+    "description": "Game ring-miss sound: the City Builder kit's building removal, variation A (removal-a.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19631,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1152
+    },
+    "processing": "byte-identical copy of library/city-removal-a.mp3 (stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.47 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header); 44 zero samples (1.0 ms) appended at the end so the MP3 header's gapless padding is exact (works around ffmpeg capping it at one frame))",
+    "libraryFile": "library/city-removal-a.mp3"
+  },
+  {
+    "file": "tick.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/toggle.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/toggle.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.008707,
+    "peakDb": -1.0,
+    "category": "ui",
+    "description": "Game tick: the City Builder kit's toggle tick (toggle.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 384,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "byte-identical copy of library/city-toggle.mp3 (mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.45 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-toggle.mp3"
+  },
+  {
+    "file": "rotate.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/rotate.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/rotate.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.028594,
+    "peakDb": -1.02,
+    "category": "ui",
+    "description": "Game codex sound: the City Builder kit's rotate click (rotate.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 1261,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1090
+    },
+    "processing": "byte-identical copy of library/city-rotate.mp3 (mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.59 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/city-rotate.mp3"
+  },
+  {
+    "file": "tileland.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-land.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-land.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.163991,
+    "peakDb": -1.02,
+    "category": "hit",
+    "description": "Game mote and tile sound: the Match-3 kit's tile landing tap (tile-land.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 7232,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 879
+    },
+    "processing": "byte-identical copy of library/match3-tile-land.mp3 (mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.77 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/match3-tile-land.mp3"
+  },
+  {
+    "file": "swap.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-swap.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-swap.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.108095,
+    "peakDb": -0.97,
+    "category": "movement",
+    "description": "Game swap sound: the Match-3 kit's tile swap blip (tile-swap.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4767,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1040
+    },
+    "processing": "byte-identical copy of library/match3-tile-swap.mp3 (stereo source whose left channel is a 6.87 ms delayed copy (corr 0.79 at that lag vs 0.03 at zero lag): channels time-aligned before (L+R)/2 to avoid comb filtering; leading silence below -50 dBFS trimmed (225 samples, 5.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+2.89 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/match3-tile-swap.mp3"
+  },
+  {
+    "file": "jump.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_a.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/jump_a.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.433605,
+    "peakDb": -0.97,
+    "category": "movement",
+    "description": "Game jump sound: the FPS kit's player jump, variation A (jump_a.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19122,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 509
+    },
+    "processing": "byte-identical copy of library/fps-jump_a.mp3 (dual-mono stereo source (L=R) folded to mono; resampled 48000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (6 samples, 0.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+10.03 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-jump_a.mp3"
+  },
+  {
+    "file": "hop.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_c.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/jump_c.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.29746,
+    "peakDb": -1.0,
+    "category": "movement",
+    "description": "Game hop sound: the FPS kit's player jump, variation C (jump_c.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 13118,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 753
+    },
+    "processing": "byte-identical copy of library/fps-jump_c.mp3 (dual-mono stereo source (L=R) folded to mono; resampled 48000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (7 samples, 0.2 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+10.49 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-jump_c.mp3"
+  },
+  {
+    "file": "land.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/land.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/land.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.047438,
+    "peakDb": -1.03,
+    "category": "movement",
+    "description": "Game landing sound: the FPS kit's player landing thud (land.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 2092,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 259
+    },
+    "processing": "byte-identical copy of library/fps-land.mp3 (stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (238 samples, 5.4 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+20.57 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-land.mp3"
+  },
+  {
+    "file": "attack.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_attack.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_attack.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.511859,
+    "peakDb": -0.99,
+    "category": "weapon",
+    "description": "Game exploit-latch sound: the FPS kit's enemy shot (enemy_attack.ogg).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 22573,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 514
+    },
+    "processing": "byte-identical copy of library/fps-enemy_attack.mp3 (mono source; leading silence below -50 dBFS trimmed (182 samples, 4.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+2.02 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-enemy_attack.mp3"
+  },
+  {
+    "file": "repeater.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster_repeater.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/blaster_repeater.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.43644,
+    "peakDb": -0.98,
+    "category": "weapon",
+    "description": "Game repeater sound: the FPS kit's rapid-fire blaster shot (blaster_repeater.ogg).",
+    "caution": "Source quirk, kept as-is: from about 0.04 s to 0.18 s the kit's blaster_repeater.ogg holds a near-full-scale DC offset (about +0.8 of full scale in this file; 96% of its energy is below 20 Hz). DC adds up when shots overlap: 10 shots at the kit's 0.1 s fire rate peak at 1.95x full scale at unity gain (simulated). Play it at -10 dB or lower, as the kit does (0.62x peak), or high-pass it at about 20 Hz first (1.04x peak, zero DC).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19247,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 384
+    },
+    "processing": "byte-identical copy of library/fps-blaster_repeater.mp3 (stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (47 samples, 1.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-1.34 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/fps-blaster_repeater.mp3"
+  },
+  {
+    "file": "skid.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/skid.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/skid.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 66,
+      "quote": "The skid sound effect was made by [Landeplage](https://github.com/Landeplage) and is also CC0 licensed",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L66"
+    },
+    "duration": 3.507052,
+    "peakDb": -2.98,
+    "category": "movement",
+    "description": "Game skid sound: the Racing kit's tire skid loop, made by Landeplage (skid.ogg).",
+    "author": "Landeplage",
+    "loop": true,
+    "samples": 154661,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 906
+    },
+    "processing": "byte-identical copy of library/racing-skid.mp3 (mono source; resampled 48000 Hz -> 44.1 kHz as one exact period (FFT, 168339 -> 154661 samples) so the loop stays seamless; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+4.91 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "libraryFile": "library/racing-skid.mp3"
+  },
+  {
+    "file": "motor.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/engine-motorcycle.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/engine-motorcycle.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 8.010884,
+    "peakDb": -3.03,
+    "category": "engine",
+    "description": "Game motor loop: the Racing kit's motorcycle engine loop (engine-motorcycle.ogg).",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 353280,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 431
+    },
+    "processing": "byte-identical copy of library/racing-engine-motorcycle.mp3 (stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (-1.60 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header))",
+    "loopPoints": {
+      "start": 0.038118,
+      "end": 7.969796,
+      "startSample": 1681,
+      "endSample": 351468,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.047)"
+    },
+    "libraryFile": "library/racing-engine-motorcycle.mp3"
+  },
+  {
+    "file": "library/platformer-break.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/break.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/break.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.417959,
+    "peakDb": -0.99,
+    "category": "explosion",
+    "description": "Brick block breaking apart (3D Platformer kit): plays when the player hits a brick from below and it bursts into debris.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18432,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 47
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+1.21 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/platformer-coin.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/coin.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/coin.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.283787,
+    "peakDb": -0.99,
+    "category": "pickup",
+    "description": "Coin collect chime (3D Platformer kit): short rising two-tone chime played when the player collects a coin.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 12515,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 204
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+10.48 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/platformer-fall.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/fall.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/fall.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.13932,
+    "peakDb": -1.01,
+    "category": "movement",
+    "description": "Falling-platform trigger (3D Platformer kit): short descending low tone played when the player lands on a falling platform and it starts to drop.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 6144,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.40 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/platformer-jump.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/jump.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/jump.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.164943,
+    "peakDb": -1.01,
+    "category": "movement",
+    "description": "Player jump (3D Platformer kit): plays each time the character jumps.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 7274,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 837
+    },
+    "processing": "mono source; leading silence below -50 dBFS trimmed (1 samples, 0.0 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+6.25 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/platformer-land.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/land.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/land.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.047438,
+    "peakDb": -1.03,
+    "category": "movement",
+    "description": "Player landing thud (3D Platformer kit): plays when the character touches down. Same audio as the FPS kit's land.ogg.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 2092,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 259
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (238 samples, 5.4 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+20.57 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/platformer-walking.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/walking.ogg",
+    "kit": "Starter-Kit-3D-Platformer",
+    "originalPath": "sounds/walking.ogg",
+    "commit": "3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 30,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30"
+    },
+    "duration": 0.900907,
+    "peakDb": -3.0,
+    "category": "movement",
+    "description": "Footsteps loop (3D Platformer kit): looped while the character walks; the silence after the steps is part of the rhythm.",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 39730,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 637
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; resampled 48000 Hz -> 44.1 kHz as one exact period (FFT, 43243 -> 39730 samples) so the loop stays seamless; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+16.69 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-blaster.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/blaster.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 1.339456,
+    "peakDb": -1.02,
+    "category": "weapon",
+    "description": "Blaster shot (FPS kit): firing sound of the default 'blaster' weapon.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 59070,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 881
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; leading silence below -50 dBFS trimmed (27 samples, 0.6 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-1.88 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-blaster_repeater.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster_repeater.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/blaster_repeater.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.43644,
+    "peakDb": -0.98,
+    "category": "weapon",
+    "description": "Rapid-fire blaster shot (FPS kit): firing sound of the 'blaster-repeater' weapon.",
+    "caution": "Source quirk, kept as-is: from about 0.04 s to 0.18 s the kit's blaster_repeater.ogg holds a near-full-scale DC offset (about +0.8 of full scale in this file; 96% of its energy is below 20 Hz). DC adds up when shots overlap: 10 shots at the kit's 0.1 s fire rate peak at 1.95x full scale at unity gain (simulated). Play it at -10 dB or lower, as the kit does (0.62x peak), or high-pass it at about 20 Hz first (1.04x peak, zero DC).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19247,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 384
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (47 samples, 1.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-1.34 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-enemy_attack.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_attack.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_attack.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.511859,
+    "peakDb": -0.99,
+    "category": "weapon",
+    "description": "Enemy shot (FPS kit): plays when an enemy fires at the player, with its muzzle flash.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 22573,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 514
+    },
+    "processing": "mono source; leading silence below -50 dBFS trimmed (182 samples, 4.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+2.02 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-enemy_destroy.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_destroy.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_destroy.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 1.0,
+    "peakDb": -1.02,
+    "category": "explosion",
+    "description": "Enemy destroyed burst (FPS kit): plays when an enemy runs out of health and is destroyed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 44100,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 875
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.38 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-enemy_hurt.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_hurt.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/enemy_hurt.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.146281,
+    "peakDb": -0.97,
+    "category": "hit",
+    "description": "Enemy hit (FPS kit): plays when a shot damages an enemy.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 6451,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 508
+    },
+    "processing": "mono source; leading silence below -50 dBFS trimmed (7 samples, 0.2 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (-5.36 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-jump_a.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_a.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/jump_a.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.433605,
+    "peakDb": -0.97,
+    "category": "movement",
+    "description": "Player jump, variation A (FPS kit): the kit picks one of jump_a/b/c at random per jump.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19122,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 509
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; resampled 48000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (6 samples, 0.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+10.03 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-jump_b.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_b.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/jump_b.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.392902,
+    "peakDb": -0.98,
+    "category": "movement",
+    "description": "Player jump, variation B (FPS kit): the kit picks one of jump_a/b/c at random per jump.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 17327,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1152
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; resampled 48000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (337 samples, 7.6 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+12.28 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header); 7 zero samples (0.2 ms) appended at the end so the MP3 header's gapless padding is exact (works around ffmpeg capping it at one frame)"
+  },
+  {
+    "file": "library/fps-jump_c.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_c.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/jump_c.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.29746,
+    "peakDb": -1.0,
+    "category": "movement",
+    "description": "Player jump, variation C (FPS kit): the kit picks one of jump_a/b/c at random per jump.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 13118,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 753
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; resampled 48000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (7 samples, 0.2 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+10.49 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-land.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/land.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/land.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.047438,
+    "peakDb": -1.03,
+    "category": "movement",
+    "description": "Player landing thud (FPS kit): plays when the player lands. Same audio as the 3D Platformer kit's land.ogg.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 2092,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 259
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (238 samples, 5.4 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+20.57 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/fps-walking.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/walking.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/walking.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 4.9,
+    "peakDb": -3.0,
+    "category": "movement",
+    "description": "Footsteps loop (FPS kit): looped while the player walks.",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 216090,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 533
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+18.19 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)",
+    "loopPoints": {
+      "start": 0.0,
+      "end": 4.87195,
+      "startSample": 0,
+      "endSample": 214853,
+      "why": "the file's last 28.0 ms repeat the onset of its first footstep, so looping the whole file plays a double footstep (0.029 s apart) with a click; looping [0, 214853) keeps the step rhythm (0.425 s across the seam; steps are 0.38-0.44 s apart)"
+    }
+  },
+  {
+    "file": "library/fps-weapon_change.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/weapon_change.ogg",
+    "kit": "Starter-Kit-FPS",
+    "originalPath": "sounds/weapon_change.ogg",
+    "commit": "185fd2326d74a5cf858cffc616f87cf9696f9cc0",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 47,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47"
+    },
+    "duration": 0.414104,
+    "peakDb": -1.07,
+    "category": "weapon",
+    "description": "Weapon switch (FPS kit): bright mechanical click played when the player switches weapons.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18262,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 217
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; resampled 96000 Hz -> 44.1 kHz (soxr, precision 28); leading silence below -50 dBFS trimmed (23 samples, 0.5 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.86 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/racing-engine-motorcycle.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/engine-motorcycle.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/engine-motorcycle.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 8.010884,
+    "peakDb": -3.03,
+    "category": "engine",
+    "description": "Motorcycle engine loop (Racing kit): the motorcycle's engine note; the kit varies its pitch and volume with speed and throttle.",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 353280,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 431
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (-1.60 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)",
+    "loopPoints": {
+      "start": 0.038118,
+      "end": 7.969796,
+      "startSample": 1681,
+      "endSample": 351468,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.047)"
+    }
+  },
+  {
+    "file": "library/racing-engine.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/engine.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/engine.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 8.0,
+    "peakDb": -3.02,
+    "category": "engine",
+    "description": "Car engine loop (Racing kit): the car's engine drone; the kit varies its pitch (0.5x to 3x) and volume with speed and throttle.",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 352800,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 911
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (-1.78 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)",
+    "loopPoints": {
+      "start": 0.019478,
+      "end": 7.982971,
+      "startSample": 859,
+      "endSample": 352049,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.082)"
+    }
+  },
+  {
+    "file": "library/racing-impact.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/impact.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/impact.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 64,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64"
+    },
+    "duration": 0.654127,
+    "peakDb": -0.98,
+    "category": "hit",
+    "description": "Vehicle collision impact (Racing kit): plays when the vehicle crashes into something; the kit scales its volume by impact speed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 28847,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1152
+    },
+    "processing": "dual-mono stereo source (L=R) folded to mono; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.43 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header); 20 zero samples (0.5 ms) appended at the end so the MP3 header's gapless padding is exact (works around ffmpeg capping it at one frame)"
+  },
+  {
+    "file": "library/racing-skid.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/skid.ogg",
+    "kit": "Starter-Kit-Racing",
+    "originalPath": "audio/skid.ogg",
+    "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 66,
+      "quote": "The skid sound effect was made by [Landeplage](https://github.com/Landeplage) and is also CC0 licensed",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L66"
+    },
+    "duration": 3.507052,
+    "peakDb": -2.98,
+    "category": "movement",
+    "description": "Tire skid/screech loop (Racing kit, made by Landeplage): looped while the vehicle drifts; the kit fades it in with drift intensity.",
+    "author": "Landeplage",
+    "loop": true,
+    "samples": 154661,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 906
+    },
+    "processing": "mono source; resampled 48000 Hz -> 44.1 kHz as one exact period (FFT, 168339 -> 154661 samples) so the loop stays seamless; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+4.91 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-ambience.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/ambience.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/ambience.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 63.042177,
+    "peakDb": -2.97,
+    "category": "ambience",
+    "description": "Background ambience bed, about 63 s (City Builder kit): autoplays quietly (-30 dB) under the city builder.",
+    "author": "Kenney",
+    "loop": true,
+    "samples": 2780160,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; loop: full length kept, no trimming; peak-normalized to -3 dBFS measured on the decoded MP3 (+3.58 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)",
+    "loopPoints": {
+      "start": 0.020408,
+      "end": 62.999728,
+      "startSample": 900,
+      "endSample": 2778288,
+      "why": "waveform-matched splice inside the steady part of the loop (neighbourhood mismatch 0.167)"
+    }
+  },
+  {
+    "file": "library/city-placement-a.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-a.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-a.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -0.97,
+    "category": "build",
+    "description": "Building placement thud, variation A (City Builder kit): the kit picks one of placement-a/b/c/d at random when a structure is placed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.53 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-placement-b.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-b.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-b.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -0.98,
+    "category": "build",
+    "description": "Building placement thud, variation B (City Builder kit): the kit picks one of placement-a/b/c/d at random when a structure is placed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.41 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-placement-c.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-c.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-c.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.097098,
+    "peakDb": -1.03,
+    "category": "build",
+    "description": "Building placement thud, variation C (City Builder kit): the kit picks one of placement-a/b/c/d at random when a structure is placed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4282,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 373
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.68 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-placement-d.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-d.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/placement-d.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.120454,
+    "peakDb": -1.0,
+    "category": "build",
+    "description": "Building placement thud, variation D (City Builder kit): the kit picks one of placement-a/b/c/d at random when a structure is placed.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 5312,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 495
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.45 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-removal-a.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-a.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/removal-a.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.445147,
+    "peakDb": -1.01,
+    "category": "build",
+    "description": "Building removal, variation A (City Builder kit): the kit picks one of removal-a/b/c/d at random when a structure is demolished.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 19631,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1152
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.47 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header); 44 zero samples (1.0 ms) appended at the end so the MP3 header's gapless padding is exact (works around ffmpeg capping it at one frame)"
+  },
+  {
+    "file": "library/city-removal-b.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-b.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/removal-b.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.379751,
+    "peakDb": -0.99,
+    "category": "build",
+    "description": "Building removal, variation B (City Builder kit): the kit picks one of removal-a/b/c/d at random when a structure is demolished.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 16747,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 580
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.39 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-removal-c.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-c.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/removal-c.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.410317,
+    "peakDb": -0.98,
+    "category": "build",
+    "description": "Building removal, variation C (City Builder kit): the kit picks one of removal-a/b/c/d at random when a structure is demolished.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18095,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 384
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (1 samples, 0.0 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.39 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-removal-d.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-d.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/removal-d.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.413288,
+    "peakDb": -0.97,
+    "category": "build",
+    "description": "Building removal, variation D (City Builder kit): the kit picks one of removal-a/b/c/d at random when a structure is demolished.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 18226,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 253
+    },
+    "processing": "stereo source folded to mono as (L+R)/2; leading silence below -50 dBFS trimmed (1 samples, 0.0 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.45 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-rotate.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/rotate.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/rotate.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.028594,
+    "peakDb": -1.02,
+    "category": "ui",
+    "description": "Rotate click (City Builder kit): a very short (29 ms) click when the building preview is rotated.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 1261,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1090
+    },
+    "processing": "mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.59 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/city-toggle.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/toggle.ogg",
+    "kit": "Starter-Kit-City-Builder",
+    "originalPath": "sounds/toggle.ogg",
+    "commit": "4535092b740b378b700efd9df9e27a631815b84a",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 70,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70"
+    },
+    "duration": 0.008707,
+    "peakDb": -1.0,
+    "category": "ui",
+    "description": "Toggle tick (City Builder kit): a very short (9 ms) tick when cycling between buildings.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 384,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 815
+    },
+    "processing": "mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.45 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/match3-tile-land.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-land.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-land.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.163991,
+    "peakDb": -1.02,
+    "category": "hit",
+    "description": "Tile landing tap (Match-3 kit): plays when a falling tile settles on the board; the kit pitches it by row.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 7232,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 879
+    },
+    "processing": "mono source; no leading silence below -50 dBFS to trim; peak-normalized to -1 dBFS measured on the decoded MP3 (+0.77 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/match3-tile-match.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-match.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-match.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.194739,
+    "peakDb": -0.99,
+    "category": "chime",
+    "description": "Match chime (Match-3 kit): short rising chime played when tiles are matched; the kit raises its pitch with each combo step.",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 8588,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 675
+    },
+    "processing": "mono source; leading silence below -50 dBFS trimmed (1 samples, 0.0 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+0.36 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  },
+  {
+    "file": "library/match3-tile-swap.mp3",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-swap.ogg",
+    "kit": "Starter-Kit-Match-3",
+    "originalPath": "sounds/tile-swap.ogg",
+    "commit": "4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012",
+    "license": "CC0-1.0",
+    "licenseEvidence": {
+      "file": "README.md",
+      "line": 44,
+      "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+      "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44"
+    },
+    "duration": 0.108095,
+    "peakDb": -0.97,
+    "category": "movement",
+    "description": "Tile swap blip (Match-3 kit): short tonal sound played when two tiles swap places (at double pitch when an invalid swap is undone).",
+    "author": "Kenney",
+    "loop": false,
+    "samples": 4767,
+    "gapless": {
+      "leadSamples": 1105,
+      "tailSamples": 1040
+    },
+    "processing": "stereo source whose left channel is a 6.87 ms delayed copy (corr 0.79 at that lag vs 0.03 at zero lag): channels time-aligned before (L+R)/2 to avoid comb filtering; leading silence below -50 dBFS trimmed (225 samples, 5.1 ms; cut at a zero crossing); peak-normalized to -1 dBFS measured on the decoded MP3 (+2.89 dB gain); encoded MP3 112 kbps CBR, mono, 44.1 kHz (LAME, gapless Info/LAME header)"
+  }
+]

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset turntable</title>
+<link rel="icon" href="data:,">
+<!--
+  Asset check sheet for glTF models made with tools/blender (Three.js r128).
+
+    viewer.html?model=/models/test_crystal.gltf            2x2 sheet: front, right, top, 3/4
+    viewer.html?model=/models/test_crystal.gltf&mode=orbit  one interactive view (drag to orbit)
+
+  Options: size=<cell px, 512>  shadow=0  helpers=0  exposure=<1.0>  tonemap=aces|none
+  Lighting is the same everywhere: one hemisphere light + one directional key light
+  (placed up-left of each view's camera), no environment map.
+  Helpers: floor grid with X (red) / Z (blue) axis lines through the origin, an amber
+  arrow on the floor pointing to the asset's front (-Z), and in the three orthographic
+  views an origin gizmo drawn on top (X red, Y green, Z blue).
+  When rendering is finished window.__TT = {status: 'done', stats: {...}}.
+  Served by turntable.js, which maps the CDN script URLs below to local copies.
+-->
+<style>
+  html, body { margin: 0; background: #15171c; overflow: hidden; }
+  #sheet { position: relative; }
+  #c { position: absolute; left: 0; top: 0; display: block; }
+  .bg { position: absolute; background: linear-gradient(180deg, #434b58 0%, #2a2f38 62%, #1d2027 100%); }
+  .sep { position: absolute; background: #0b0d10; }
+  .lbl { position: absolute; font: 700 13px/1.25 "DejaVu Sans Mono", Menlo, Consolas, monospace;
+         color: #eef2f7; background: rgba(8, 10, 14, 0.55); padding: 4px 7px; border-radius: 3px;
+         letter-spacing: 0.05em; white-space: nowrap; pointer-events: none; }
+  .lbl small { font-weight: 400; color: #b9c2cf; letter-spacing: 0; margin-left: 6px; }
+  .info { font-weight: 400; font-size: 12px; letter-spacing: 0; color: #d3d9e2; }
+  .err { color: #ffb4ab; background: rgba(90, 10, 10, 0.8); white-space: pre-wrap; max-width: 96%; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="gltf-emissive-strength.js"></script>
+</head>
+<body>
+<div id="sheet"><canvas id="c"></canvas></div>
+<script>
+(function () {
+	'use strict';
+
+	const P = new URLSearchParams( location.search );
+	const TT = window.__TT = { status: 'loading', errors: [], warnings: [], stats: null };
+	window.addEventListener( 'error', ( e ) => TT.errors.push( 'window error: ' + ( e.message || e ) ) );
+	window.addEventListener( 'unhandledrejection', ( e ) => TT.errors.push( 'unhandled rejection: ' + ( ( e.reason && e.reason.message ) || e.reason ) ) );
+
+	const modelUrl = P.get( 'model' );
+	const mode = P.get( 'mode' ) || 'grid';
+	const cell = Math.max( 128, Math.min( 2048, parseInt( P.get( 'size' ) || '512', 10 ) ) );
+	const useShadow = P.get( 'shadow' ) !== '0';
+	const useHelpers = P.get( 'helpers' ) !== '0';
+	const exposure = parseFloat( P.get( 'exposure' ) || '1' );
+	const toneMap = P.get( 'tonemap' ) || 'aces';
+	const title = P.get( 'title' ) || ( modelUrl || '' ).split( '/' ).pop();
+
+	const sheet = document.getElementById( 'sheet' );
+	const canvas = document.getElementById( 'c' );
+	const W = mode === 'grid' ? cell * 2 : ( window.innerWidth || 1024 );
+	const H = mode === 'grid' ? cell * 2 : ( window.innerHeight || 768 );
+	sheet.style.width = W + 'px';
+	sheet.style.height = H + 'px';
+
+	function div( cls, css, html ) {
+
+		const d = document.createElement( 'div' );
+		d.className = cls;
+		Object.assign( d.style, css );
+		if ( html !== undefined ) d.innerHTML = html;
+		sheet.appendChild( d );
+		return d;
+
+	}
+
+	function fail( msg ) {
+
+		TT.errors.push( msg );
+		TT.status = 'error';
+		div( 'lbl err', { left: '8px', top: '40px' }, msg.replace( /</g, '&lt;' ) );
+
+	}
+
+	if ( mode === 'grid' ) {
+
+		for ( let i = 0; i < 4; i ++ ) div( 'bg', { left: ( i % 2 ) * cell + 'px', top: Math.floor( i / 2 ) * cell + 'px', width: cell + 'px', height: cell + 'px' } );
+		sheet.appendChild( canvas );
+		div( 'sep', { left: ( cell - 1 ) + 'px', top: '0', width: '2px', height: H + 'px' } );
+		div( 'sep', { left: '0', top: ( cell - 1 ) + 'px', width: W + 'px', height: '2px' } );
+
+	} else {
+
+		div( 'bg', { left: '0', top: '0', width: W + 'px', height: H + 'px' } );
+		sheet.appendChild( canvas );
+
+	}
+
+	if ( ! modelUrl ) return fail( 'no ?model=<url> given' );
+	if ( ! window.THREE || ! THREE.GLTFLoader ) return fail( 'three.js r128 or GLTFLoader did not load' );
+
+	const V3 = THREE.Vector3;
+	const renderer = new THREE.WebGLRenderer( { canvas, antialias: true, alpha: true, preserveDrawingBuffer: true } );
+	renderer.setPixelRatio( 1 );
+	renderer.setSize( W, H );
+	renderer.setClearColor( 0x000000, 0 );
+	renderer.outputEncoding = THREE.sRGBEncoding;
+	renderer.toneMapping = toneMap === 'none' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+	renderer.toneMappingExposure = exposure;
+	renderer.shadowMap.enabled = useShadow;
+	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+	const scene = new THREE.Scene();
+	const hemi = new THREE.HemisphereLight( 0xdfe8ff, 0x51463a, 1.0 );
+	scene.add( hemi );
+	const key = new THREE.DirectionalLight( 0xfff1de, 2.3 );
+	key.castShadow = useShadow;
+	key.shadow.mapSize.set( 4096, 4096 );
+	scene.add( key, key.target );
+
+	const loader = new THREE.GLTFLoader();
+	loader.register( ( parser ) => new THREE.GLTFEmissiveStrengthPlugin( parser ) );
+	loader.load( modelUrl, onLoad, undefined, ( err ) => fail( 'GLTFLoader: ' + ( ( err && err.message ) || err ) ) );
+
+	function r( x, d ) {
+
+		const k = Math.pow( 10, d === undefined ? 4 : d );
+		return Math.round( x * k ) / k;
+
+	}
+
+	function hex( c ) { // linear THREE.Color -> sRGB hex, as authored in Blender
+
+		const s = ( x ) => {
+
+			x = Math.min( Math.max( x, 0 ), 1 );
+			x = x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow( x, 1 / 2.4 ) - 0.055;
+			return ( '0' + Math.round( x * 255 ).toString( 16 ) ).slice( - 2 );
+
+		};
+		return '#' + s( c.r ) + s( c.g ) + s( c.b );
+
+	}
+
+	function preciseBox( root ) {
+
+		const box = new THREE.Box3();
+		const v = new V3();
+		root.updateMatrixWorld( true );
+		root.traverse( ( o ) => {
+
+			if ( ! o.isMesh ) return;
+			const pos = o.geometry.attributes.position;
+			for ( let i = 0; i < pos.count; i ++ ) box.expandByPoint( v.fromBufferAttribute( pos, i ).applyMatrix4( o.matrixWorld ) );
+
+		} );
+		return box;
+
+	}
+
+	function collectStats( gltf, root, box ) {
+
+		const json = gltf.parser.json;
+		const assoc = gltf.parser.associations;
+		const nodeOf = ( o ) => {
+
+			while ( o && o !== root ) {
+
+				const a = assoc.get( o );
+				if ( a && a.type === 'nodes' ) return o;
+				o = o.parent;
+
+			}
+			return null;
+
+		};
+		const pathOf = ( o ) => {
+
+			const parts = [];
+			for ( ; o && o !== root; o = o.parent ) {
+
+				const a = assoc.get( o );
+				if ( a && a.type === 'nodes' ) parts.unshift( o.name );
+
+			}
+			return parts.join( '/' );
+
+		};
+		const parts = [];
+		const byNode = new Map();
+		const mats = new Map();
+		let tris = 0, verts = 0, draws = 0;
+		root.traverse( ( o ) => {
+
+			const a = assoc.get( o );
+			if ( a && a.type === 'nodes' ) {
+
+				const p = { name: o.name, path: pathOf( o ), type: o.type, gltfName: json.nodes[ a.index ].name || '',
+					position: o.position.toArray().map( ( x ) => r( x ) ), tris: 0, materials: [] };
+				parts.push( p );
+				byNode.set( o, p );
+
+			}
+			if ( o.isMesh ) {
+
+				const g = o.geometry;
+				const t = ( g.index ? g.index.count : g.attributes.position.count ) / 3;
+				tris += t;
+				verts += g.attributes.position.count;
+				draws += 1;
+				mats.set( o.material.uuid, o.material );
+				const p = byNode.get( nodeOf( o ) );
+				if ( p ) {
+
+					p.tris += t;
+					if ( p.materials.indexOf( o.material.name ) < 0 ) p.materials.push( o.material.name );
+
+				}
+
+			}
+
+		} );
+		const size = box.getSize( new V3() );
+		const center = box.getCenter( new V3() );
+		return {
+			file: modelUrl,
+			triangles: tris,
+			vertices: verts,
+			drawCalls: draws,
+			nodes: parts.map( ( p ) => p.name ),
+			hierarchy: parts.map( ( p ) => p.path ),
+			parts,
+			materials: Array.from( mats.values() ).map( ( m ) => ( {
+				name: m.name, type: m.type, color: hex( m.color ), metalness: r( m.metalness, 3 ), roughness: r( m.roughness, 3 ),
+				emissive: hex( m.emissive ), emissiveIntensity: r( m.emissiveIntensity, 3 ), opacity: r( m.opacity, 3 ),
+				transparent: m.transparent, side: m.side === THREE.DoubleSide ? 'double' : 'front', vertexColors: !! m.vertexColors
+			} ) ),
+			bounds: { min: box.min.toArray().map( ( x ) => r( x ) ), max: box.max.toArray().map( ( x ) => r( x ) ),
+				size: size.toArray().map( ( x ) => r( x ) ), center: center.toArray().map( ( x ) => r( x ) ) },
+			extensionsUsed: json.extensionsUsed || [],
+			generator: ( json.asset && json.asset.generator ) || ''
+		};
+
+	}
+
+	function niceStep( x ) {
+
+		const p = Math.pow( 10, Math.floor( Math.log10( x ) ) );
+		const m = x / p;
+		return ( m < 1.5 ? 1 : m < 3.5 ? 2.5 : m < 7.5 ? 5 : 10 ) * p;
+
+	}
+
+	function line( points, color, opacity, onTop ) {
+
+		const g = new THREE.BufferGeometry().setFromPoints( points );
+		const m = new THREE.LineBasicMaterial( { color, transparent: true, opacity, depthWrite: false, depthTest: ! onTop } );
+		const l = new THREE.LineSegments( g, m );
+		if ( onTop ) l.renderOrder = 10;
+		return l;
+
+	}
+
+	function buildHelpers( box, maxDim, floorY ) {
+
+		const step = niceStep( maxDim / 7 );
+		const reach = Math.max( Math.abs( box.min.x ), Math.abs( box.max.x ), Math.abs( box.min.z ), Math.abs( box.max.z ) );
+		const half = Math.ceil( ( reach + maxDim * 0.45 ) / step ) * step;
+		const h = { step, half, all: new THREE.Group(), gizmo: new THREE.Group(), arrow: null, floor: null };
+		const y = floorY + maxDim * 0.0005;
+		const grid = new THREE.GridHelper( 2 * half, Math.round( 2 * half / step ), 0x5d6675, 0x5d6675 );
+		grid.material.transparent = true;
+		grid.material.opacity = 0.45;
+		grid.material.depthWrite = false;
+		grid.position.y = y;
+		h.all.add( grid );
+		h.all.add( line( [ new V3( - half, y, 0 ), new V3( half, y, 0 ) ], 0xe5625c, 0.9 ) );
+		h.all.add( line( [ new V3( 0, y, - half ), new V3( 0, y, half ) ], 0x5d8ee8, 0.9 ) );
+		// arrow on the floor just in front of the asset, pointing at its front (-Z)
+		const len = maxDim * 0.13;
+		const zBase = box.min.z - maxDim * 0.05;
+		h.arrowTip = new V3( 0, floorY, zBase - len );
+		const shape = new THREE.Shape(); // shape +Y becomes world -Z after the rotation below
+		shape.moveTo( 0, - zBase + len );
+		shape.lineTo( - len * 0.5, - zBase );
+		shape.lineTo( len * 0.5, - zBase );
+		shape.lineTo( 0, - zBase + len );
+		const arrow = new THREE.Mesh( new THREE.ShapeGeometry( shape ), new THREE.MeshBasicMaterial( { color: 0xffb020, side: THREE.DoubleSide, depthWrite: false, transparent: true, opacity: 0.95 } ) );
+		arrow.rotation.x = - Math.PI / 2;
+		arrow.position.y = y + maxDim * 0.0005;
+		h.all.add( arrow );
+		h.arrow = arrow;
+		// origin gizmo, drawn on top in the orthographic views
+		const L = maxDim * 0.14;
+		h.gizmo.add( line( [ new V3( 0, 0, 0 ), new V3( L, 0, 0 ) ], 0xff5a50, 1, true ) );
+		h.gizmo.add( line( [ new V3( 0, 0, 0 ), new V3( 0, L, 0 ) ], 0x5cff6a, 1, true ) );
+		h.gizmo.add( line( [ new V3( 0, 0, 0 ), new V3( 0, 0, L ) ], 0x5aa0ff, 1, true ) );
+		const dot = new THREE.Mesh( new THREE.SphereGeometry( L * 0.08, 12, 8 ), new THREE.MeshBasicMaterial( { color: 0xffffff, depthTest: false, depthWrite: false, transparent: true } ) );
+		dot.renderOrder = 11;
+		h.gizmo.add( dot );
+		if ( useShadow ) {
+
+			const floor = new THREE.Mesh( new THREE.PlaneGeometry( 4 * half, 4 * half ), new THREE.ShadowMaterial( { opacity: 0.38 } ) );
+			floor.rotation.x = - Math.PI / 2;
+			floor.position.y = floorY;
+			floor.receiveShadow = true;
+			h.all.add( floor );
+			h.floor = floor;
+
+		}
+		return h;
+
+	}
+
+	// key light direction in the camera's frame: (right, up, toward camera); up-left of the view
+	const KEY_SIDE = [ - 0.5, 1.0, 0.65 ], KEY_TOP = [ - 0.45, 0.55, 1.0 ];
+
+	function placeKey( cam, center, R, w ) {
+
+		w = w || KEY_SIDE;
+		cam.updateMatrixWorld();
+		const e = cam.matrixWorld.elements;
+		const right = new V3( e[ 0 ], e[ 1 ], e[ 2 ] ), up = new V3( e[ 4 ], e[ 5 ], e[ 6 ] ), back = new V3( e[ 8 ], e[ 9 ], e[ 10 ] );
+		const dir = new V3().addScaledVector( right, w[ 0 ] ).addScaledVector( up, w[ 1 ] ).addScaledVector( back, w[ 2 ] ).normalize();
+		key.position.copy( center ).addScaledVector( dir, R * 6 );
+		key.target.position.copy( center );
+		key.target.updateMatrixWorld();
+		const sc = key.shadow.camera;
+		sc.left = - R * 1.25; sc.right = R * 1.25; sc.top = R * 1.25; sc.bottom = - R * 1.25; // light-space silhouette of the model (its floor shadow projects onto the same texels)
+		sc.near = R * 2; sc.far = R * 10;
+		sc.updateProjectionMatrix();
+		key.shadow.bias = - 0.0004;
+		key.shadow.normalBias = R * 0.006;
+
+	}
+
+	function framePoints( root, extra ) { // world-space vertices (subsampled) used for framing
+
+		const pts = [];
+		let total = 0;
+		root.traverse( ( o ) => {
+
+			if ( o.isMesh ) total += o.geometry.attributes.position.count;
+
+		} );
+		const stride = Math.max( 1, Math.ceil( total / 20000 ) );
+		root.traverse( ( o ) => {
+
+			if ( ! o.isMesh ) return;
+			const pos = o.geometry.attributes.position;
+			for ( let i = 0; i < pos.count; i += stride ) pts.push( new V3().fromBufferAttribute( pos, i ).applyMatrix4( o.matrixWorld ) );
+
+		} );
+		return extra ? pts.concat( extra ) : pts;
+
+	}
+
+	function basis( dir, up ) {
+
+		const back = new V3().fromArray( dir ).normalize();
+		const right = new V3().crossVectors( new V3().fromArray( up ), back ).normalize();
+		return { back, right, up: new V3().crossVectors( back, right ) };
+
+	}
+
+	function makeCamera( view, pts, R ) {
+
+		const b = basis( view.dir, view.up );
+		const c = new V3();
+		pts.forEach( ( p ) => c.add( p ) );
+		c.divideScalar( Math.max( pts.length, 1 ) );
+		const v = new V3();
+		if ( view.ortho ) {
+
+			let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+			for ( const p of pts ) {
+
+				v.subVectors( p, c );
+				const x = v.dot( b.right ), y = v.dot( b.up );
+				x0 = Math.min( x0, x ); x1 = Math.max( x1, x ); y0 = Math.min( y0, y ); y1 = Math.max( y1, y );
+
+			}
+			const half = Math.max( x1 - x0, y1 - y0 ) * 0.5 * 1.16 + 1e-6;
+			c.addScaledVector( b.right, ( x0 + x1 ) * 0.5 ).addScaledVector( b.up, ( y0 + y1 ) * 0.5 );
+			const cam = new THREE.OrthographicCamera( - half, half, half, - half, R * 0.05, R * 12 );
+			cam.position.copy( c ).addScaledVector( b.back, R * 4 );
+			cam.up.copy( b.up );
+			cam.lookAt( c );
+			cam.updateProjectionMatrix();
+			return cam;
+
+		}
+		// perspective: distance so every point fits, then re-center on the projected extents
+		const fov = 30, margin = 1.24;
+		const t = Math.tan( THREE.MathUtils.degToRad( fov / 2 ) );
+		let d = 0;
+		for ( let iter = 0; iter < 4; iter ++ ) {
+
+			d = 0;
+			for ( const p of pts ) {
+
+				v.subVectors( p, c );
+				const z = v.dot( b.back );
+				d = Math.max( d, z + Math.abs( v.dot( b.right ) ) * margin / t, z + Math.abs( v.dot( b.up ) ) * margin / t );
+
+			}
+			let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
+			for ( const p of pts ) {
+
+				v.subVectors( p, c );
+				const depth = d - v.dot( b.back );
+				const x = v.dot( b.right ) / depth, y = v.dot( b.up ) / depth;
+				x0 = Math.min( x0, x ); x1 = Math.max( x1, x ); y0 = Math.min( y0, y ); y1 = Math.max( y1, y );
+
+			}
+			c.addScaledVector( b.right, ( x0 + x1 ) * 0.5 * d ).addScaledVector( b.up, ( y0 + y1 ) * 0.5 * d );
+
+		}
+		const cam = new THREE.PerspectiveCamera( fov, 1, Math.max( d - R * 3, d * 0.02 ), d + R * 12 );
+		cam.position.copy( c ).addScaledVector( b.back, d );
+		cam.up.copy( b.up );
+		cam.lookAt( c );
+		cam.updateProjectionMatrix();
+		return cam;
+
+	}
+
+	function onLoad( gltf ) {
+
+		try {
+
+			const root = gltf.scene;
+			scene.add( root );
+			root.traverse( ( o ) => {
+
+				if ( o.isMesh ) {
+
+					o.castShadow = useShadow;
+					o.receiveShadow = useShadow;
+
+				}
+
+			} );
+			const box = preciseBox( root );
+			if ( box.isEmpty() ) return fail( 'model has no mesh geometry' );
+			const size = box.getSize( new V3() );
+			const center = box.getCenter( new V3() );
+			const maxDim = Math.max( size.x, size.y, size.z, 1e-4 );
+			const R = Math.max( size.length() * 0.5, 1e-4 );
+			const floorY = Math.min( 0, box.min.y );
+			const stats = collectStats( gltf, root, box );
+			const helpers = buildHelpers( box, maxDim, floorY );
+			if ( useHelpers ) {
+
+				scene.add( helpers.all );
+				scene.add( helpers.gizmo );
+
+			}
+			// framing uses the model's vertices; the TOP view also keeps the floor arrow in frame
+			const pts = framePoints( root );
+			const ptsArrow = useHelpers ? pts.concat( [ helpers.arrowTip ] ) : pts;
+			stats.grid = r( helpers.step, 4 );
+			TT.stats = stats;
+			const m = stats.materials.length;
+			const dims = size.toArray().map( ( x ) => x.toFixed( x < 10 ? 2 : 1 ) ).join( ' × ' );
+			const info = `${title}<br>${stats.triangles} tris · ${stats.drawCalls} draws · ${m} mat${m === 1 ? '' : 's'} · ${dims} m`;
+
+			if ( mode === 'orbit' ) return startOrbit( center, R, info, helpers );
+
+			const views = [
+				{ label: 'FRONT', sub: '−Z face', dir: [ 0, 0, - 1 ], up: [ 0, 1, 0 ], ortho: true, arrow: false },
+				{ label: 'RIGHT', sub: '+X side', dir: [ 1, 0, 0 ], up: [ 0, 1, 0 ], ortho: true, arrow: false },
+				{ label: 'TOP', sub: 'front is up', dir: [ 0, 1, 0 ], up: [ 0, 0, - 1 ], ortho: true, arrow: true, key: KEY_TOP },
+				{ label: '3/4', sub: 'front-right', dir: [ 0.72, 0.52, - 0.92 ], up: [ 0, 1, 0 ], ortho: false, arrow: false }
+			];
+			renderer.setScissorTest( true );
+			views.forEach( ( v, i ) => {
+
+				const col = i % 2, row = Math.floor( i / 2 );
+				const cam = makeCamera( v, v.arrow ? ptsArrow : pts, R );
+				placeKey( cam, center, R, v.key );
+				helpers.gizmo.visible = useHelpers && v.ortho;
+				if ( helpers.arrow ) helpers.arrow.visible = useHelpers;
+				const x = col * cell, y = H - ( row + 1 ) * cell;
+				renderer.setViewport( x, y, cell, cell );
+				renderer.setScissor( x, y, cell, cell );
+				renderer.clear();
+				renderer.render( scene, cam );
+				div( 'lbl', { left: ( x + 8 ) + 'px', top: ( row * cell + 8 ) + 'px' }, `${v.label}<small>${v.sub}</small>` );
+
+			} );
+			div( 'lbl info', { left: ( cell + 8 ) + 'px', bottom: '8px', maxWidth: ( cell - 16 ) + 'px', overflow: 'hidden' }, info );
+			div( 'lbl info', { left: '8px', bottom: '8px' }, `grid ${stats.grid} m · arrow = front (−Z)` );
+			requestAnimationFrame( () => requestAnimationFrame( () => {
+
+				TT.status = TT.errors.length ? 'error' : 'done';
+
+			} ) );
+
+		} catch ( e ) {
+
+			fail( 'viewer: ' + ( e.stack || e.message || e ) );
+
+		}
+
+	}
+
+	function startOrbit( center, R, info, helpers ) {
+
+		div( 'lbl info', { left: '8px', top: '8px' }, info );
+		const cam = new THREE.PerspectiveCamera( 35, W / H, R * 0.02, R * 50 );
+		cam.position.copy( center ).add( new V3( 0.72, 0.52, - 0.92 ).normalize().multiplyScalar( R * 3.2 ) );
+		cam.lookAt( center );
+		helpers.gizmo.visible = false;
+		const s = document.createElement( 'script' );
+		s.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js';
+		s.onload = () => {
+
+			const controls = new THREE.OrbitControls( cam, canvas );
+			controls.target.copy( center );
+			controls.update();
+			( function loop() {
+
+				placeKey( cam, center, R );
+				renderer.render( scene, cam );
+				requestAnimationFrame( loop );
+
+			}() );
+			TT.status = 'done';
+
+		};
+		s.onerror = () => fail( 'OrbitControls did not load' );
+		document.head.appendChild( s );
+
+	}
+
+}() );
+</script>
+</body>
+</html>

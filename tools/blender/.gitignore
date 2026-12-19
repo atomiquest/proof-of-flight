@@ -1,0 +1,3 @@
+# a script that imports lib.py without sys.dont_write_bytecode = True leaves this behind
+__pycache__/
+*.pyc

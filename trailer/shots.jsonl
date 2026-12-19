@@ -1,0 +1,10 @@
+{"tag":"title","mode":"title","secs":7,"start":4}
+{"tag":"solar","mode":"jump","repo":"solar","offset":-60,"secs":8}
+{"tag":"toaster","mode":"jump","repo":"toaster","offset":-30,"secs":12}
+{"tag":"loom","mode":"jump","repo":"loom-1","offset":-199,"secs":10}
+{"tag":"percolator","mode":"jump","repo":"percolator","offset":-60,"secs":12}
+{"tag":"pcli","mode":"jump","repo":"percolator-cli","offset":-30,"secs":6}
+{"tag":"bips","mode":"jump","repo":"bips","offset":-30,"secs":5}
+{"tag":"gpu","mode":"jump","repo":"solana-perf-libs","offset":-30,"secs":5,"sorryAt":2.5}
+{"tag":"leansvm","mode":"jump","repo":"lean-svm","offset":-40,"secs":16}
+{"tag":"ending","mode":"ending","offset":-80,"secs":34,"hideSky":true}

@@ -1,0 +1,557 @@
+[
+ {
+  "name": "solana-improvement-documents",
+  "summary": "Anatoly's fork of solana-foundation/solana-improvement-documents, the repo where proposed changes to the Solana protocol (SIMDs) are written up as documents. Its default branch, main, holds only upstream commits ending 2023-03-22; his own draft proposals live on four side branches.",
+  "detail": "Main (11 upstream commits) holds only SIMD-0001, SIMD-0007 and SIMD-0022, while 47 commits by Anatoly on four side branches each add one draft: SIMD-0003 Dynamic Compute Unit Base Fee (18 commits), SIMD-0010 Diet Clients (10), SIMD-0023 Asynchronous Program Execution and Broadcast (branch APEX, 13) and SIMD-0065 Fraud Proofs for SVM (6, all committed 2023-08-09).",
+  "quote": "Solana IMprovement Documents (SIMD) describe proposed and accepted changes",
+  "firstCommit": "2022-10-17",
+  "lastCommit": "2023-03-22",
+  "commitCount": 11,
+  "lastCommitAuthor": "Jacob Creech",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "README.md",
+   "proposals/0003-dynamic-compute-unit-base-fee.txt (branch dynamic-compute-unit-base-fee)",
+   "proposals/0010-diet-clients.txt (branch diet-clients)",
+   "proposals/0023-asynchronous-program-execution-and-broadcast.md (branch APEX)",
+   "proposals/0065-svm-fraud-proofs.md (branch svm-fraud-proofs)"
+  ],
+  "gameHook": "A fraud-proof power from his SIMD-0065 draft: the player downloads a program and all its inputs, checks the inputs against their account hashes, re-runs it (the draft says even a web browser can), and if the majority signed a wrong result, gossips the proof so honest nodes can slash that majority.",
+  "sources": [
+   "README.md",
+   "git ls-tree -r HEAD",
+   "git log HEAD (main)",
+   "git ls-remote --heads",
+   "git log origin/main..origin/<branch> for APEX, diet-clients, dynamic-compute-unit-base-fee, svm-fraud-proofs",
+   "origin/APEX:proposals/0023-asynchronous-program-execution-and-broadcast.md (header)",
+   "origin/diet-clients:proposals/0010-diet-clients.txt (header)",
+   "origin/dynamic-compute-unit-base-fee:proposals/0003-dynamic-compute-unit-base-fee.txt (header)",
+   "origin/svm-fraud-proofs:proposals/0065-svm-fraud-proofs.md"
+  ]
+ },
+ {
+  "name": "turbine",
+  "summary": "A single-file Rust Monte Carlo simulation of Solana's Turbine block propagation: each of a block's 64 shreds fans out through a freshly shuffled two-level tree of 10,000 nodes, and the program counts how many nodes can recover the block when some nodes are faulty. Variants model faulty nodes that drop shreds and bad relays that send a conflicting duplicate block to their even-numbered recipients.",
+  "detail": "src/main.rs sets BATCH_SIZE = 64 shreds with RECOVER_SIZE = 33 needed to rebuild a block, and a 200-node level 0 whose members each retransmit to 49 level-1 nodes (200 + 200 x 49 = 10,000). main() runs only turbine_recoverable_duplicate_blocks, in which relays with ids below 100 'retransmit block 1 to odd, block 2 to even' (per the code comment) and a node holding shreds of both blocks cannot recover.",
+  "quote": "",
+  "firstCommit": "2022-03-10",
+  "lastCommit": "2023-08-02",
+  "commitCount": 25,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "src/main.rs",
+   "Cargo.toml"
+  ],
+  "gameHook": "A shred-relay level: the leader fires 64 shreds down a two-tier tree of 10,000 nodes (200 relays, each feeding 49 more), every node needs 33 shreds to rebuild the block, and corrupt relays either drop shreds or slip their even-numbered recipients a conflicting duplicate block, leaving anyone with mixed shreds unable to recover.",
+  "sources": [
+   "Cargo.toml",
+   "src/main.rs",
+   "git ls-tree -r HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "test_interface",
+  "summary": "A one-file design sketch, in Rust-like pseudocode with no Cargo project, for Solana-style program interfaces: a public Token account type and TokenInterface trait that each token program implements privately, so a swap can call transfer on tokens owned by two different programs.",
+  "detail": "token_v1.rs (1,857 bytes, three commits on 2023-05-28) proposes #[associated_account(Token)], which places a program's private data for a Token in account A at A.pubkey.with_seed(\"MyTokenData\"), plus an #[interface] impl meant to be 'a public symbol that gets resolved at link time'.",
+  "quote": "",
+  "firstCommit": "2023-05-28",
+  "lastCommit": "2023-05-28",
+  "commitCount": 3,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "token_v1.rs"
+  ],
+  "gameHook": "Shape-shifting tokens: every token shares one public Token form (authority, balance, transfer), but the program that owns it can bolt on hidden behavior, such as the sketch's counter that ticks on every transfer, so a single swap between tokens of two programs runs each program's own transfer code.",
+  "sources": [
+   "token_v1.rs",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "solana-program-library",
+  "summary": "Anatoly's fork of solana-labs/solana-program-library, the collection of Solana on-chain programs (token, token-swap, stake-pool, governance, token-lending and more) that target the Sealevel runtime. Its master branch stops at an upstream commit from 2022-07-27.",
+  "detail": "Master (2,595 commits) carries three PRs authored by Anatoly: 'Token swap (#50)' (2020-06-30), 'Token stake pool (#493)' (2020-10-16) and 'Use u128 for all the math but store in u64 (#711)' (2020-10-26). Another 98 of his commits sit only on 11 non-default branches, led by token-stake-pool (34), token-swap (22) and oracle-pair (12).",
+  "quote": "The Solana Program Library (SPL) is a collection of on-chain programs",
+  "firstCommit": "2020-05-29",
+  "lastCommit": "2022-07-27",
+  "commitCount": 2595,
+  "lastCommitAuthor": "Tyera Eulberg",
+  "ownWorkOnFork": true,
+  "keyPaths": [
+   "token/",
+   "token-swap/",
+   "stake-pool/",
+   "token-swap/proposals/",
+   "README.md"
+  ],
+  "gameHook": "A token-swap altar based on SPL's token-swap program, which its README calls 'A Uniswap-like exchange for the Token program' (Anatoly authored the 'Token swap (#50)' PR), where players pour two kinds of token into a pool and trade one for the other along the pool's curve.",
+  "sources": [
+   "README.md",
+   "token-swap/README.md",
+   "stake-pool/README.md",
+   "git ls-tree HEAD token-swap/",
+   "git log (full history, solana-program-library-hist clone)",
+   "git log origin/master..origin/<branch> for all 34 branches",
+   "git show --stat (Token swap (#50) commit)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "tower_sim",
+  "summary": "A Rust simulator of Solana's Tower BFT voting (towers, banks, forks and a network that splits into partitions), used to test a 'vote subcommittee' design in which only a sampled set of validators votes on each block. The accompanying vote_subcommittee.md describes primary and secondary subcommittees that rotate.",
+  "detail": "The sim runs 1,000 nodes (NUM_NODES in src/bank.rs) and draws each subcommittee as 200 random picks seeded by the epoch number (SUBCOMMITTEE_SIZE in src/subcommittee.rs, so at most 200 distinct nodes). In src/tower.rs each vote starts with lockout 2, a vote's lockout doubles when it equals the next newer vote's, expired votes are popped, and the oldest vote becomes the root once its lockout reaches 2^16 (DEPTH = 16).",
+  "quote": "",
+  "firstCommit": "2022-08-08",
+  "lastCommit": "2022-09-06",
+  "commitCount": 136,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "vote_subcommittee.md",
+   "src/tower.rs",
+   "src/subcommittee.rs",
+   "src/network.rs",
+   "src/main.rs"
+  ],
+  "gameHook": "A vote tower that grows a block with each vote, older blocks' lockouts doubling from 2 until the bottom one reaches 2^16 and hardens into a permanent root, while a rotating primary subcommittee of up to 200 randomly drawn nodes decides which fork is heaviest, and every 256 slots the network splits into three partitions that heal one at a time.",
+  "sources": [
+   "vote_subcommittee.md",
+   "Cargo.toml",
+   "src/main.rs",
+   "src/tower.rs",
+   "src/bank.rs",
+   "src/subcommittee.rs",
+   "src/network.rs",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "token-omnibus",
+  "summary": "An Anchor 0.19 Solana program that pools deposits of a token in one omnibus token account owned by a program-derived address and records each deposit as a leaf of a Merkle tree, keeping only the 32-byte root on chain. A deposit must prove its leaf is empty and then fills it; a withdrawal must prove the leaf holds that amount and then clears it.",
+  "detail": "Its Cargo.toml description reads 'Merke based token account accumilator' (sic). The AccountSet account stores just a 32-byte root, and each RequestArgs carries a 20-hash path ([[u8; 32]; 20]) plus a u32 leaf address, enough for 2^20 (about a million) leaves; a filled leaf is hashv(omnibus account key, amount).",
+  "quote": "",
+  "firstCommit": "2022-01-05",
+  "lastCommit": "2022-01-08",
+  "commitCount": 16,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "programs/token-omnibus/src/lib.rs",
+   "programs/token-omnibus/Cargo.toml",
+   "tests/token-omnibus.ts",
+   "Anchor.toml"
+  ],
+  "gameHook": "A Merkle vault that remembers only one 32-byte root: to stash coins you show a 20-step path proving your slot is empty, and to take them back you show the path proving your slot holds exactly that amount, which then empties it.",
+  "sources": [
+   "Anchor.toml",
+   "package.json",
+   "programs/token-omnibus/Cargo.toml",
+   "programs/token-omnibus/src/lib.rs",
+   "tests/token-omnibus.ts",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "bips",
+  "summary": "Anatoly's fork of bitcoin/bips, the repository of Bitcoin Improvement Proposals written as mediawiki documents and indexed in a README table. The fork has no commits of his own on any of its five branches; master stops at an upstream merge from 2021-04-25.",
+  "detail": "README.mediawiki's table has 141 rows: 138 link to bip-*.mediawiki files and three (40, 41, 63) say only 'BIP number allocated'. Rows are tinted by status: green for Final or Active (43), yellow for Proposed (10), red for Rejected, Withdrawn, Replaced or Obsolete (42), and uncolored for Draft, Deferred or number-allocated (46). The last commit is 'Merge pull request #1104 from ajtowns/202103-bip341-speedy-trial-mtp'.",
+  "quote": "Having a BIP here does not make it a formally accepted standard",
+  "firstCommit": "2011-10-29",
+  "lastCommit": "2021-04-25",
+  "commitCount": 2929,
+  "lastCommitAuthor": "Luke Dashjr",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "README.mediawiki",
+   "bip-0002.mediawiki",
+   "bip-0340.mediawiki",
+   "bip-0341.mediawiki",
+   "scripts/buildtable.pl"
+  ],
+  "gameHook": "A proposal archive of 141 numbered BIP entries tinted green, yellow or red by status, where the player shepherds a new proposal from Draft to Proposed to Final under BIP 2's rules, while a stalled rival with no progress in three years can be moved to Rejected at anyone's request.",
+  "sources": [
+   "README.mediawiki (full table parsed)",
+   "bip-0002.mediawiki (status rules)",
+   "git ls-tree HEAD",
+   "git log (full history, bips-hist clone)",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "example-helloworld",
+  "summary": "Anatoly's fork of solana-labs/example-helloworld: an on-chain hello-world program plus a JavaScript client that says hello to an account and reads back how many times it has been greeted. All 25 commits on master are by other authors (20 by Jack May), dated 2020-04-06 to 2020-04-30, and no branch has commits by Anatoly.",
+  "detail": "The same on-chain program ships twice, in Rust (src/program-rust/src/lib.rs) and C (src/program-c/src/helloworld/helloworld.c), and the README says whichever is built last is the one used; both increment a u32 greet counter in an account the program must own.",
+  "quote": "get back the number of times \"hello\" has been sent",
+  "firstCommit": "2020-04-06",
+  "lastCommit": "2020-04-30",
+  "commitCount": 25,
+  "lastCommitAuthor": "Jack May",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "src/program-rust/src/lib.rs",
+   "src/program-c/src/helloworld/helloworld.c",
+   "src/client/hello_world.js",
+   "README.md"
+  ],
+  "gameHook": "A greeting shrine: each 'hello' the player sends to an account bumps an on-chain counter, and the shrine answers with how many hellos it has received so far.",
+  "sources": [
+   "README.md",
+   "src/program-rust/src/lib.rs",
+   "src/program-c/src/helloworld/helloworld.c",
+   "git ls-tree -r HEAD",
+   "git log",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "rayoff",
+  "summary": "A small Rust thread-pool library Anatoly wrote in November 2019 that runs a closure over every element of a slice using long-lived worker threads. It includes benchmarks against rayon and a plain loop.",
+  "detail": "Pool::default spawns one worker per CPU minus one (sys_info::cpu_num), sends every worker the same Arc<Job>, and the workers plus the calling thread claim element indices with an atomic fetch_add on work_index; benches/rayoff.rs races it against rayon's par_iter_mut on a 100-element array.",
+  "quote": "A Rust library that implements a fast threadpool.",
+  "firstCommit": "2019-11-20",
+  "lastCommit": "2019-11-27",
+  "commitCount": 18,
+  "lastCommitAuthor": "anatoly yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "src/pool.rs",
+   "src/job.rs",
+   "benches/rayoff.rs",
+   "README.md",
+   "Cargo.toml"
+  ],
+  "gameHook": "A worker-swarm ability: summon one worker per CPU core minus one, hand them all the same batch, and each (the summoner included) grabs the next item off a shared atomic counter until the batch is done, racing a rival rayon crew on the benchmark track.",
+  "sources": [
+   "README.md",
+   "Cargo.toml",
+   "src/pool.rs",
+   "src/job.rs",
+   "benches/rayoff.rs",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "solana-perf-libs",
+  "summary": "Fork of solana-labs/solana-perf-libs, C and CUDA libraries that move Solana's heavy cryptography onto GPUs (ed25519 signature verification, chacha and AES encryption, SHA-256 and Proof-of-History verification), plus Intel SGX signing code and Rust bindings for the jerasure erasure-coding library. Anatoly authored 4 of its 104 commits, including the 2018-03-21 initial commit; 85 of the rest are by Stephen Akridge and Michael Vines.",
+  "detail": "src/cuda-poh-verify/poh_verify.cu gives each GPU thread one Proof-of-History entry to re-hash with SHA-256 num_hashes times (up to 8 GPUs, 64 threads per block), and the SGX enclave interface src/sgx/signing/signing.edl says the enclave checks lockout parameters and vote history and will not sign if it would result in slashing.",
+  "quote": "ed25519 verify (used by leaders) and chacha (used by validators) cuda implementations",
+  "firstCommit": "2018-03-21",
+  "lastCommit": "2019-10-04",
+  "commitCount": 104,
+  "lastCommitAuthor": "Stephen Akridge",
+  "ownWorkOnFork": true,
+  "keyPaths": [
+   "src/cuda-poh-verify/poh_verify.cu",
+   "src/cuda-ecc-ed25519/verify.cu",
+   "src/cuda-crypt/chacha20_core.cu",
+   "src/sgx/signing/signing.edl",
+   "README.md"
+  ],
+  "gameHook": "A GPU forge where each thread re-hashes one Proof-of-History segment so the whole chain is checked in parallel, guarded by an SGX enclave vault that refuses to sign anything that would get its validator slashed under its lockout rules.",
+  "sources": [
+   "README.md",
+   "git ls-tree -r HEAD",
+   "src/cuda-poh-verify/poh_verify.cu",
+   "src/sgx/signing/signing.edl",
+   "src/sgx/signing/signing_public.h",
+   "src/jerasure-sys/Cargo.toml",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "appendvec",
+  "summary": "A small Rust experiment from February to April 2019 in an append-only, memory-mapped store of accounts that allows one writer and many concurrent readers. Cargo.toml describes it as data structures with concurrent multiple readers and a single writer.",
+  "detail": "AppendVec writes Account { lamports: u64, data: Vec<u8> } records into a memory-mapped file at 8-byte-aligned offsets; appends lock a Mutex on append_offset while readers only load an AtomicUsize length, append_account returns None once the file is full, and the append benchmark maps a 2 GiB file.",
+  "quote": "",
+  "firstCommit": "2019-02-08",
+  "lastCommit": "2019-04-08",
+  "commitCount": 16,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "src/appendvec.rs",
+   "benches/appendvec.rs",
+   "src/timing.rs",
+   "Cargo.toml"
+  ],
+  "gameHook": "An append-only ledger scroll where a single scribe writes account records end to end while any number of readers browse at the same time, and the scroll refuses new entries once it is full.",
+  "sources": [
+   "Cargo.toml",
+   "src/lib.rs",
+   "src/appendvec.rs",
+   "src/timing.rs",
+   "benches/appendvec.rs",
+   "git ls-tree -r -l HEAD",
+   "git log --stat",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "sputnikvm",
+  "summary": "Fork of ETCDEVTeam/sputnikvm, a Rust implementation of the Ethereum Virtual Machine designed to plug into different Ethereum-based chains. None of the 1,257 commits on master, or on any of the fork's 34 branches, are Anatoly's.",
+  "detail": "It ships network crates for Ethereum Classic, Ethereum (foundation), Ellaism, Expanse, Musicoin and Ubiq, and the README says its regtests run a complete regression test on Ethereum Classic mainnet from the genesis block to block 4 million.",
+  "quote": "an efficient, pluggable virtual machine for different Ethereum-based blockchains",
+  "firstCommit": "2017-03-31",
+  "lastCommit": "2018-11-14",
+  "commitCount": 1257,
+  "lastCommitAuthor": "Mike Lubinets",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "src/",
+   "network/",
+   "precompiled/",
+   "regtests/",
+   "jsontests/"
+  ],
+  "gameHook": "A pluggable Sputnik VM core that slots into six Ethereum-style chains (Ethereum Classic, Ethereum, Ellaism, Expanse, Musicoin, Ubiq) and proves itself by replaying Ethereum Classic mainnet from the genesis block to block 4 million, as its regtests do.",
+  "sources": [
+   "README.md",
+   "git ls-tree HEAD",
+   "git ls-tree HEAD network/",
+   "git log (full history, sputnikvm-hist clone)",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "bv-rs",
+  "summary": "Fork of tov/bv-rs, Jesse A. Tov's Rust crate whose BitVec is a packed, growable bit-vector, with BitSlice and BitSliceMut slice types and traits that treat integers and bool vectors as bits. Master holds only the upstream author's commits.",
+  "detail": "Anatoly's single commit, on the non-default branch non_mut_get (2019-01-15), changes BitVec::get from taking &mut self to &self in src/bit_vec/mod.rs; all 375 commits on master are by Jesse A. Tov.",
+  "quote": "bv-rs: bit-vectors and bit-slices for Rust",
+  "firstCommit": "2018-03-27",
+  "lastCommit": "2019-01-15",
+  "commitCount": 375,
+  "lastCommitAuthor": "Jesse A. Tov",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "src/bit_vec/mod.rs",
+   "src/slice.rs",
+   "src/traits/bits.rs",
+   "README.md",
+   "Cargo.toml"
+  ],
+  "gameHook": "A bit-vector lock panel: a long row of packed on/off bits the player slices into sub-panels and flips, where reading a bit no longer needs write access, as in Anatoly's one-line patch to BitVec::get.",
+  "sources": [
+   "README.md",
+   "git ls-tree -r HEAD",
+   "git log",
+   "git log --all (author check)",
+   "git show 9166134 (origin/non_mut_get)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "recycler",
+  "summary": "Fork of garious/recycler, Greg Fitzgerald's small Rust library from September 2018 that reuses dropped objects instead of allocating new ones. Master holds only Greg's commits; Anatoly's two commits are on a separate window branch.",
+  "detail": "Dropped values are pushed onto a Mutex<Vec<T>> named landfill, and allocate() pops one and calls Reset::reset() before handing it out, falling back to T::default() when the landfill is empty. Master includes Greg's commit 'Add @aeyakovenko's channel test', while Anatoly's 'window tests' and 'rebase' commits (2018-09-19) exist only on the window branch, under a later Greg commit.",
+  "quote": "When those recyclables are dropped, they're returned to the recycler.",
+  "firstCommit": "2018-09-16",
+  "lastCommit": "2018-09-18",
+  "commitCount": 10,
+  "lastCommitAuthor": "Greg Fitzgerald",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "src/recycler.rs",
+   "src/lib.rs",
+   "README.md",
+   "Cargo.toml"
+  ],
+  "gameHook": "A landfill pit: every dropped item tumbles into it, and the next allocate() pulls the top item back out, resets it to factory state and reuses it, building a fresh one only when the pit is empty.",
+  "sources": [
+   "README.md",
+   "Cargo.toml",
+   "src/recycler.rs",
+   "git log",
+   "git log origin/master..origin/window",
+   "git show 7e1ec44",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "bincode",
+  "summary": "Fork of bincode (listed upstream as bincode-org/bincode; its README links TyOverby/bincode), a Rust binary serializer built on Serde. Master stops at the upstream 'publish 1.0.1' commit of 2018-06-18 and none of its nine branches has commits by Anatoly.",
+  "detail": "The README example encodes a World of two {x: f32, y: f32} entities into exactly 8 + 4 * 4 = 24 bytes (8 for the vector length, 4 per float), and notes that usize is encoded as u64 and enum variants as u32.",
+  "quote": "a binary zero-fluff encoding scheme",
+  "firstCommit": "2014-09-15",
+  "lastCommit": "2018-06-18",
+  "commitCount": 331,
+  "lastCommitAuthor": "Ty Overby",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "src/ser/mod.rs",
+   "src/de/mod.rs",
+   "src/config.rs",
+   "readme.md",
+   "examples/basic.rs"
+  ],
+  "gameHook": "A zero-fluff packing spell: a World of two entities folds into exactly 24 bytes (8 for the list length, 4 per float) and unfolds back unchanged.",
+  "sources": [
+   "readme.md",
+   "Cargo.toml",
+   "git ls-tree -r HEAD",
+   "git log (full history, bincode-hist clone)",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "loom-1",
+  "summary": "Fork of garious/loom: the October 2017 to March 2018 codebase of Loom, Anatoly's Proof of History blockchain design, with a Rust daemon (loomd) and wallet client (loom), plus an abandoned C version and CUDA experiments. 409 of its 436 master commits are Anatoly's; the README still lists a -s Spool mode for loomd, but a 2018-02-25 commit removed it, so the code at HEAD only runs as a Loom (-l).",
+  "detail": "ccode/genesis/main.c runs an endless SHA-256 hash chain (AVX assembly) seeded with the 64-byte block 'AnatolyYakovenko11/2/201712pmPST' written twice, appending the count and current hash to a file every 2^20 hashes and resuming from the file's last record; ccode/ctest/README.md says the C effort was abandoned in favor of Rust.",
+  "quote": "encoding passage of time as data into the ledger",
+  "firstCommit": "2017-10-30",
+  "lastCommit": "2018-03-05",
+  "commitCount": 436,
+  "lastCommitAuthor": "anatoly yakovenko",
+  "ownWorkOnFork": true,
+  "keyPaths": [
+   "ccode/genesis/main.c",
+   "src/state.rs",
+   "src/daemon.rs",
+   "ccode/ctest/README.md",
+   "cuda/gpu-merkle/"
+  ],
+  "gameHook": "A Proof-of-History clock tower: an endless SHA-256 chain started from the seed 'AnatolyYakovenko11/2/201712pmPST' that stamps a checkpoint every 2^20 hashes, turning the passage of time into data the player can verify.",
+  "sources": [
+   "README.md",
+   "Cargo.toml",
+   "src/bin/loomd.rs",
+   "src/daemon.rs",
+   "src/state.rs",
+   "src/poh.rs",
+   "ccode/ctest/README.md",
+   "ccode/genesis/main.c",
+   "cuda/verify/README.md",
+   "cuda/cuda-ecc/README.md",
+   "git ls-tree -r HEAD",
+   "git log",
+   "git show 5ddbea6 (removed spoold)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "whitepaper",
+  "summary": "Fork of solana-labs/whitepaper: the LaTeX source (main.tex plus 11 figures) of Anatoly's Loom whitepaper, which proposes Proof of History, a Proof of Stake algorithm that can recover from partitions of any size, and a streaming Proof of Replication. 218 of its 236 commits are his; the first (2017-12-12, 'Project created') came from Overleaf.",
+  "detail": "main.tex is titled 'Loom: A new architecture for a high performance blockchain v0.8.9', and its abstract says throughput up to 710k transactions per second is possible on a 1gbps network (1 gigabit per second divided by 176-byte transactions). In its design a Loom node generates the Proof of History and replication nodes called Spools re-execute transactions and publish state signatures as votes.",
+  "quote": "",
+  "firstCommit": "2017-12-12",
+  "lastCommit": "2018-02-11",
+  "commitCount": 236,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": true,
+  "keyPaths": [
+   "main.tex",
+   "figures/",
+   "README.md",
+   ".travis.yml"
+  ],
+  "gameHook": "Loom and Spool roles: one Loom node weaves the Proof of History thread and orders transactions, Spool nodes re-execute them and send back signed state as votes, and any Spool can be elected the next Loom.",
+  "sources": [
+   "README.md",
+   "main.tex (title, author, abstract, section headings, Design, System Architecture and Network Limits sections)",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "demo-dapp",
+  "summary": "Fork of Origin Protocol's demo DApp (listed upstream as OriginProtocol/origin): a proof-of-concept sharing-economy marketplace where listings are stored on IPFS and Ethereum and browsed through a web app with MetaMask, on a local truffle chain or the Rinkeby testnet.",
+  "detail": "Anatoly's only commit is the HEAD commit (2018-01-28), which adds an 18-line docker/Dockerfile (Ubuntu xenial, Node 8, truffle); contracts/Listing.sol stores each listing's lister, bytes32 IPFS hash, price and unitsAvailable, and buyListing sends the payment straight to the lister.",
+  "quote": "The sharing economy without intermediaries.",
+  "firstCommit": "2017-08-01",
+  "lastCommit": "2018-01-28",
+  "commitCount": 344,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": true,
+  "keyPaths": [
+   "contracts/Listing.sol",
+   "docker/Dockerfile",
+   "src/",
+   "truffle.js",
+   "README.md"
+  ],
+  "gameHook": "A peer-to-peer bazaar: sellers post listings whose details live on IPFS while an Ethereum contract tracks price and units left, and a buyer must pay at least price times units, with the coins going straight to the seller.",
+  "sources": [
+   "README.md",
+   "docker/Dockerfile",
+   "contracts/Listing.sol",
+   "git ls-tree HEAD",
+   "git log",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "slack-invite-automation",
+  "summary": "Fork of outsideris/slack-invite-automation, a small Node.js/Express web app that shows a join page and sends a Slack team invitation to the email a visitor enters. The fork's only branch, master, has no commits by Anatoly and ends at the upstream 2018-01-08 commit.",
+  "detail": "routes/index.js posts the visitor's email to https://<slackUrl>/api/users.admin.invite, optionally gated by an invite token or Google reCAPTCHA, reports already_invited or already_in_team as success, and a /badge.svg route draws active/total non-bot members; locales/ holds 16 language files.",
+  "quote": "A tiny web application to invite a user into your Slack team.",
+  "firstCommit": "2015-01-12",
+  "lastCommit": "2018-01-08",
+  "commitCount": 138,
+  "lastCommitAuthor": "Outsider",
+  "ownWorkOnFork": false,
+  "keyPaths": [
+   "routes/index.js",
+   "config.js",
+   "lib/badge.js",
+   "views/index.jade",
+   "locales/"
+  ],
+  "gameHook": "A gatekeeper at the community-hall door who sends an invitation to any email you give, but only if you know the optional invite token or pass the captcha; anyone already invited is told 'Success! You were already invited', and a badge by the door shows how many members are active out of the total.",
+  "sources": [
+   "README.md",
+   "config.js",
+   "routes/index.js",
+   "lib/badge.js",
+   "git ls-tree -r HEAD",
+   "git log",
+   "git log --all (author check)",
+   "git ls-remote --heads"
+  ]
+ },
+ {
+  "name": "aeyakovenko.github.io",
+  "summary": "Anatoly's personal GitHub Pages site (2013 to 2017): a resume, a cover letter and a homepage of short programming notes (C preprocessor tricks, gcc, make, cabal, vim, git), written in Markdown and rendered to HTML and PDF. 218 of its 229 commits are his.",
+  "detail": "resume.md's work history runs from Qualcomm (2003 to 2016: QChat, BREW, Advanced Technologies Group) to 'Meososphere 2016 to 2017' (sic), and the Makefile renders each .md file to HTML with pandoc and then (except index) to PDF with wkhtmltopdf.",
+  "quote": "",
+  "firstCommit": "2013-05-29",
+  "lastCommit": "2017-12-14",
+  "commitCount": 229,
+  "lastCommitAuthor": "Anatoly Yakovenko",
+  "ownWorkOnFork": null,
+  "keyPaths": [
+   "index.md",
+   "resume.md",
+   "cover.md",
+   "Makefile",
+   "github.css"
+  ],
+  "gameHook": "Collectible notebook pages from his old homepage, such as 'HOFs in CPP' (FOLDR, MAP and CURRY built from C preprocessor macros), 'counting args in CPP' and 'compile time assert', each unlocking a small coding power-up.",
+  "sources": [
+   "Makefile",
+   "index.md (section titles and HOFs in CPP)",
+   "resume.md (headings only)",
+   "cover.md (first lines)",
+   "git ls-tree -r -l HEAD",
+   "git log",
+   "git ls-remote --heads"
+  ]
+ }
+]

@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "base": "models/",
+  "models": {
+    "glider": {
+      "file": "glider.gltf",
+      "kind": "hero",
+      "load": "core",
+      "shading": "standard",
+      "origin": "center",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "glow_cursor",
+          "flap_l",
+          "flap_r",
+          "tail",
+          "accent"
+        ],
+        "optional": [
+          "thruster",
+          "socket_trail_l",
+          "socket_trail_r",
+          "socket_muzzle",
+          "socket_badge"
+        ]
+      },
+      "instanced": false,
+      "maxInstances": 2,
+      "tint": {
+        "accent": "gun"
+      },
+      "fallback": "glider"
+    },
+    "glider_compact": {
+      "file": "glider_compact.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "standard",
+      "origin": "center",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "glow_core"
+        ],
+        "optional": [
+          "socket_trail"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 32,
+      "tint": {
+        "glow": "set"
+      },
+      "variants": {
+        "glass": {
+          "paper": "glass",
+          "chip": "glass"
+        }
+      },
+      "fallback": "glider_compact"
+    },
+    "bug": {
+      "file": "bug.gltf",
+      "kind": "prop",
+      "load": "core",
+      "shading": "lambert",
+      "origin": "center",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "wing_l",
+          "wing_r",
+          "eyes",
+          "pupils"
+        ],
+        "optional": [
+          "socket_tether"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 96,
+      "tint": {
+        "shell": "#ff3b5c"
+      },
+      "fallback": "bug"
+    },
+    "ring_gate": {
+      "file": "ring_gate.gltf",
+      "kind": "prop",
+      "load": "core",
+      "shading": "standard",
+      "origin": "center",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "rim",
+          "glow",
+          "notch",
+          "lock"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 64,
+      "tint": {
+        "rim": "set",
+        "notch": "set",
+        "glow": "set"
+      },
+      "variants": {
+        "glass": {
+          "rim": "glass",
+          "notch": "glass",
+          "hide": [
+            "glow"
+          ],
+          "maxInstances": 32
+        }
+      },
+      "fallback": "ring_gate"
+    },
+    "year_gate": {
+      "file": "year_gate.gltf",
+      "kind": "prop",
+      "load": "core",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "glow",
+          "socket_display"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 8,
+      "tint": {
+        "frame": "era"
+      },
+      "variants": {
+        "word": {
+          "frame": "paper"
+        }
+      },
+      "fallback": "year_gate"
+    },
+    "era_gate": {
+      "file": "era_gate.gltf",
+      "kind": "hero",
+      "load": "core",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "glow_l",
+          "glow_r",
+          "socket_banner"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {
+        "frame": "era"
+      },
+      "fallback": "era_gate"
+    },
+    "vault_door": {
+      "file": "vault_door.gltf",
+      "kind": "hero",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "swing",
+          "spinner",
+          "glow_seal",
+          "socket_print"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {
+        "glow": "set"
+      },
+      "fallback": "vault_door"
+    },
+    "family_haskell": {
+      "file": "family_haskell.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_haskell"
+    },
+    "family_scala": {
+      "file": "family_scala.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_scala"
+    },
+    "family_erlang": {
+      "file": "family_erlang.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "bubbles",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_erlang"
+    },
+    "family_cfam": {
+      "file": "family_cfam.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_cfam"
+    },
+    "family_python": {
+      "file": "family_python.gltf",
+      "kind": "prop",
+      "load": "II",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "coil",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_python"
+    },
+    "family_web": {
+      "file": "family_web.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "panels",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_web"
+    },
+    "family_go": {
+      "file": "family_go.gltf",
+      "kind": "prop",
+      "load": "II",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "ring",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_go"
+    },
+    "family_rust": {
+      "file": "family_rust.gltf",
+      "kind": "prop",
+      "load": "II",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "gear",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_rust"
+    },
+    "family_cuda": {
+      "file": "family_cuda.gltf",
+      "kind": "prop",
+      "load": "III",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_cuda"
+    },
+    "family_tex": {
+      "file": "family_tex.gltf",
+      "kind": "prop",
+      "load": "III",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "page",
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language",
+        "glow": "language"
+      },
+      "variants": {
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_tex"
+    },
+    "family_lean": {
+      "file": "family_lean.gltf",
+      "kind": "prop",
+      "load": "IV",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_crest",
+          "socket_ring"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "language"
+      },
+      "variants": {
+        "mirror": {
+          "body": "glass"
+        },
+        "patched": {
+          "badge": true
+        }
+      },
+      "fallback": "family_lean"
+    },
+    "crest_lattice": {
+      "file": "crest_lattice.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_lattice"
+    },
+    "crest_crystal": {
+      "file": "crest_crystal.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_crystal"
+    },
+    "crest_chip": {
+      "file": "crest_chip.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_chip"
+    },
+    "crest_paper": {
+      "file": "crest_paper.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_paper"
+    },
+    "crest_crate": {
+      "file": "crest_crate.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_crate"
+    },
+    "crest_rack": {
+      "file": "crest_rack.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest",
+        "glow": "set"
+      },
+      "fallback": "crest_rack"
+    },
+    "crest_lambda": {
+      "file": "crest_lambda.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_lambda"
+    },
+    "crest_web": {
+      "file": "crest_web.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_web"
+    },
+    "crest_neuron": {
+      "file": "crest_neuron.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body"
+        ],
+        "optional": [
+          "glow"
+        ]
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {
+        "body": "crest"
+      },
+      "fallback": "crest_neuron"
+    },
+    "badge_plaque": {
+      "file": "badge_plaque.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "socket_display"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 8,
+      "tint": {},
+      "fallback": "badge_plaque"
+    },
+    "toaster": {
+      "file": "toaster.gltf",
+      "kind": "hero",
+      "load": "II",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "lever",
+          "toast_l",
+          "toast_r",
+          "glow_coils",
+          "socket_display",
+          "socket_crest"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {},
+      "fallback": "toaster"
+    },
+    "loom_spool": {
+      "file": "loom_spool.gltf",
+      "kind": "prop",
+      "load": "III",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "rotor",
+          "glow_thread",
+          "socket_thread"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 40,
+      "tint": {},
+      "fallback": "loom_spool"
+    },
+    "crane": {
+      "file": "crane.gltf",
+      "kind": "hero",
+      "load": "II",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "base",
+          "turret",
+          "trolley",
+          "hook",
+          "glow_lamp",
+          "socket_hook",
+          "socket_banner"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {
+        "steel": "era"
+      },
+      "fallback": "crane"
+    },
+    "turbine_leader": {
+      "file": "turbine_leader.gltf",
+      "kind": "hero",
+      "load": "III",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "base",
+          "rotor",
+          "glow_core",
+          "socket_emit",
+          "socket_crest"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {
+        "body": "copper"
+      },
+      "fallback": "turbine_leader"
+    },
+    "bunker_mast": {
+      "file": "bunker_mast.gltf",
+      "kind": "hero",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "base",
+          "rotor",
+          "glow_beacon",
+          "socket_wave",
+          "socket_crest"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {},
+      "fallback": "bunker_mast"
+    },
+    "percolator_slab": {
+      "file": "percolator_slab.gltf",
+      "kind": "hero",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "crown",
+          "glow_knob",
+          "socket_face_tl",
+          "socket_face_br",
+          "socket_threads",
+          "socket_crest"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {},
+      "fallback": "percolator_slab"
+    },
+    "breadboard": {
+      "file": "breadboard.gltf",
+      "kind": "hero",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "board",
+          "chip_cpu",
+          "chip_bank_a",
+          "chip_bank_b",
+          "chip_signer",
+          "socket_display",
+          "glow_led"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 3,
+      "tint": {},
+      "fallback": "breadboard"
+    },
+    "keypad_gate": {
+      "file": "keypad_gate.gltf",
+      "kind": "prop",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "keys",
+          "glow_key",
+          "socket_key_00",
+          "socket_key_01",
+          "socket_key_02",
+          "socket_key_03",
+          "socket_key_04",
+          "socket_key_05",
+          "socket_key_06",
+          "socket_key_07",
+          "socket_key_08",
+          "socket_key_09",
+          "socket_key_10",
+          "socket_key_11",
+          "socket_key_12",
+          "socket_key_13",
+          "socket_key_14",
+          "socket_key_15"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {},
+      "fallback": "keypad_gate"
+    },
+    "vote_tower": {
+      "file": "vote_tower.gltf",
+      "kind": "prop",
+      "load": "III",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "base",
+          "block",
+          "socket_plate",
+          "glow"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 64,
+      "tint": {
+        "stone": "set",
+        "glow": "set"
+      },
+      "fallback": "vote_tower"
+    },
+    "wall_a": {
+      "file": "wall_a.gltf",
+      "kind": "prop",
+      "load": "IV",
+      "shading": "standard",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "crack",
+          "glow_plaque",
+          "socket_banner"
+        ],
+        "optional": []
+      },
+      "instanced": false,
+      "maxInstances": 1,
+      "tint": {},
+      "fallback": "wall_a"
+    },
+    "islet": {
+      "file": "islet.gltf",
+      "kind": "prop",
+      "load": "core",
+      "shading": "lambert",
+      "origin": "top",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 12,
+      "tint": {
+        "rock": "era"
+      },
+      "fallback": "islet"
+    },
+    "dress_reef": {
+      "file": "dress_reef.gltf",
+      "kind": "prop",
+      "load": "I",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 40,
+      "tint": {
+        "rock": "era",
+        "coral": "era"
+      },
+      "fallback": "dress_reef"
+    },
+    "dress_canyon": {
+      "file": "dress_canyon.gltf",
+      "kind": "prop",
+      "load": "II",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 30,
+      "tint": {
+        "rock": "era"
+      },
+      "fallback": "dress_canyon"
+    },
+    "dress_loom": {
+      "file": "dress_loom.gltf",
+      "kind": "prop",
+      "load": "III",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [
+          "body",
+          "glow_thread"
+        ],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 40,
+      "tint": {},
+      "fallback": "dress_loom"
+    },
+    "dress_coast": {
+      "file": "dress_coast.gltf",
+      "kind": "prop",
+      "load": "IV",
+      "shading": "lambert",
+      "origin": "base",
+      "front": "-Z",
+      "scale": 1.0,
+      "nodes": {
+        "required": [],
+        "optional": []
+      },
+      "instanced": true,
+      "maxInstances": 30,
+      "tint": {
+        "rock": "era"
+      },
+      "fallback": "dress_coast"
+    }
+  }
+}

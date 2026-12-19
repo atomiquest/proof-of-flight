@@ -1,0 +1,85 @@
+Proof of Flight · trailer credits
+=================================
+
+trailer.mp4 (1280x720, 30 fps, H.264 + AAC, 56.1 s) and poster.jpg
+
+Unofficial fan game. Not affiliated with or endorsed by the author of the repositories
+(github.com/aeyakovenko). The game is at https://atomiquest.github.io/proof-of-flight/.
+
+
+Footage
+-------
+All footage is the game itself (this folder's parent, Three.js r128), captured in headless Chromium
+(SwiftShader WebGL) at 1280x720 with ?quality=high, frame by frame on a virtual clock at 30 fps of game
+time (record.js). The glider flies on the game's own autopilot (PF.debug.autopilot) with the debug
+invulnerable flag on; the clips start from PF.debug.jump to each place on the road. The ending was
+recorded with PF.debug.force('commitAll'), so the console prints the clean-run lines and QED.
+In the ending clip the sky words (the game's quoted bio line and its caption, the 'ending:sky'
+group) are hidden by the recorder (shots.jsonl hideSky); the game itself still shows them.
+One sorry in the solana-perf-libs clip was logged with PF.debug.force('sorry') to show the HUD's
+sorry indicator for the "Every hit is a sorry" card.
+Clips: the title screen and the dive; solar (2014 year gate, sun, gravity sling); toaster; the Era III
+gate and loom-1; percolator; percolator-cli; bips; solana-perf-libs; lean-svm; the tip, console print
+and pull-back. The poster is a frame of the title screen.
+
+Every label, number and line of text inside the footage is drawn by the game from data/game-data.json.
+The trailer's own text cards add only: "63 public repositories", "of github.com/aeyakovenko, one
+landmark each", "2013 to 2026", "in the order they were started", "1,177 real stars", "one pickup per
+star", "Every hit is a sorry", "a clean run ends in QED", and the end card (the title and the
+skyline). These are descriptions of the game (README), not quotes.
+
+Note on fonts in the footage: the live game loads Space Grotesk, Atkinson Hyperlegible and JetBrains
+Mono from Google Fonts. Google Fonts was not reachable where the footage was recorded, so the game's
+CSS fell back to the locally installed Inter for its UI and title text (JetBrains Mono was installed
+locally). The game otherwise renders as shipped.
+
+
+Sound
+-----
+Every sound is one of the game's own CC0 1.0 sound effects (../sounds/, see ../sounds/CREDITS.md and
+../sounds/manifest.json), by Kenney (www.kenney.nl), from Kenney's official Godot starter kits on
+GitHub. Used here:
+  ambience.mp3   (Starter Kit City Builder, ambience.ogg)       the bed, looped, faded in and out
+  gate.mp3, gate-b.mp3, gate-c.mp3, gate-d.mp3 (City Builder, placement-a..d.ogg)   ring commits
+  era.mp3        (Starter Kit Match-3, tile-match.ogg)          year and era gates, cards, QED triad
+  pickup.mp3     (Starter Kit 3D Platformer, coin.ogg)          star pickups, rising in pitch in a run
+  tileland.mp3   (Starter Kit Match-3, tile-land.ogg)           motes
+  bugpop.mp3     (Starter Kit FPS, enemy_destroy.ogg)           bug pops
+  hurt.mp3       (Starter Kit FPS, enemy_hurt.ogg)              the sorry
+  impact.mp3     (Starter Kit Racing, impact.ogg)               set-piece starts, cards, the sorry
+  jump.mp3       (Starter Kit FPS, jump_a.ogg)                  the dive, solar's sling
+  ui.mp3         (Starter Kit FPS, weapon_change.ogg)           Start, language rings
+  land.mp3       (Starter Kit FPS, land.ogg)                    landing on the tip
+  tick.mp3       (Starter Kit City Builder, toggle.ogg)         the console typing
+Hits are placed from the game's own event log (PF.debug.events) and mapped to sounds the way the
+game's js/audio.js does. The wind is synthesised in edit.py like the game's (js/audio.js makeWind):
+pink noise band-passed around 600 to 1,600 Hz. Mixed in numpy, normalised with ffmpeg loudnorm to
+-16 LUFS integrated, -1.5 dBTP.
+CC0 needs no credit; Kenney is credited with thanks.
+
+
+Fonts (text cards)
+------------------
+  Inter 4.0 by Rasmus Andersson, SIL Open Font License 1.1 (Debian package fonts-inter)
+  JetBrains Mono 2.304 by JetBrains s.r.o. (Debian package fonts-jetbrains-mono; upstream SIL OFL
+  1.1, the package's copyright file lists Apache-2.0)
+The plane mark and the 63-bar language skyline on the end card are the game's own title-screen mark
+(index.html) and skyline (js/ui/menus.js), redrawn from data/game-data.json.
+
+
+Tools
+-----
+Playwright + Chromium (recording, cards), Python 3 with numpy and Pillow (edit and mix), ffmpeg
+(libx264, AAC, loudnorm).
+
+
+Files in this folder
+--------------------
+  trailer.mp4, poster.jpg    the trailer and its poster frame
+  cutlist.txt                the cut with timestamps (written by edit.py)
+  record.js                  the frame-by-frame recorder (virtual clock)
+  shots.jsonl                the clips record.js records
+  cards.js                   renders the text cards
+  cut.json                   the cut: clip frame ranges, crossfades, hand-placed sound cues
+  edit.py                    cuts, mixes and encodes
+  make.sh                    runs all of the above

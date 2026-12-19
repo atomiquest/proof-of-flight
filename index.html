@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="pf-booting">
+<head>
+<meta charset="utf-8">
+<title>Proof of Flight</title>
+<meta name="claude:search" content="Proof of Flight is an unofficial 3D flying game built from 63 public GitHub repositories, laid out in the order they were started from 2013 to 2026. Steer a paper glider down a sky road of landmarks, thread rings, catch the repositories' real star counts as pickups and pop googly-eyed bugs. Painted skies move from a reef afternoon through a copper-threaded night to sunrise. An arcade flyer with a codex of every repository.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="artifact-thumbnail" href="thumb-dark.png" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without blocking the first paint: system fallbacks show until they arrive (display=swap) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/cursor.css">
+<noscript><style>#pf-title-loading { display: none !important; }</style></noscript>
+</head>
+<body>
+<canvas id="pf-canvas" aria-hidden="true"></canvas>
+<main id="pf-ui">
+  <section id="pf-title" class="pf-screen" aria-labelledby="pf-title-h">
+    <div class="pf-title-plate">
+      <div class="pf-title-mark" aria-hidden="true"><svg viewBox="0 0 160 44" focusable="false"><path d="M4 39C30 41 52 33 76 25S110 14 121 15" class="pf-mark-trail"/><path d="M157 7 133 15 125 31Z" class="pf-mark-keel"/><path d="M157 7 116 3 133 15Z" class="pf-mark-wing"/><path d="M157 7 133 15" class="pf-mark-fold"/></svg></div>
+      <h1 id="pf-title-h">Proof of Flight</h1>
+      <div class="pf-skyline-wrap" aria-hidden="true"></div>
+    </div>
+    <p id="pf-title-stats" class="pf-grouped"><span class="pf-stat-group"><span class="pf-7seg" data-n="63">63</span> repos </span><span class="pf-stat-group"><span class="pf-7seg" data-n="1177">1,177</span> stars </span><span class="pf-stat-group"><span class="pf-7seg" data-n="522">522</span> forks </span><span class="pf-stat-group"><span class="pf-7seg" data-n="2013">2013</span> to <span class="pf-7seg" data-n="2026">2026</span></span></p>
+    <nav class="pf-menu" aria-label="Main menu">
+      <button id="pf-btn-start" type="button">Start</button>
+      <button id="pf-btn-codex" type="button">Codex</button>
+      <button id="pf-btn-settings" type="button">Settings</button>
+      <button id="pf-btn-credits" type="button">Credits</button>
+      <button id="pf-btn-trailer" type="button">Trailer</button>
+      <button id="pf-btn-eras" type="button" hidden>Era select</button>
+      <button id="pf-btn-turbine" type="button" hidden>Turbine mode</button>
+    </nav>
+    <p id="pf-title-hint">Tap, click or press Enter to start</p>
+    <p id="pf-title-loading" role="status">Loading the game…</p>
+    <p class="pf-disclaimer">Unofficial fan game built from the public repositories of
+      <a href="https://github.com/aeyakovenko">github.com/aeyakovenko</a>.
+      Not affiliated with or endorsed by their author.</p>
+  </section>
+  <div id="pf-hud" hidden></div>
+  <div id="pf-card" hidden></div>
+  <div id="pf-toasts"></div>
+  <button id="pf-btn-pause" type="button" aria-label="Pause" hidden></button>
+  <div id="pf-touch" hidden>
+    <button id="pf-btn-boost" type="button" aria-label="Boost"></button>
+  </div>
+  <div id="pf-grain" hidden></div>
+  <div id="pf-dialogs"></div>
+  <div id="pf-live" class="pf-sr" aria-live="polite"></div>
+</main>
+<noscript><p class="pf-noscript">Proof of Flight needs JavaScript and WebGL.</p></noscript>
+<!-- load order matters; all defer, so they run in this order after parsing -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" crossorigin="anonymous"></script>
+<script defer src="vendor/gltf-emissive-strength.js"></script>
+<script defer src="js/pf.js"></script>
+<script defer src="js/save.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/sky.js"></script>
+<script defer src="js/fx.js"></script>
+<script defer src="js/path.js"></script>
+<script defer src="js/layout.js"></script>
+<script defer src="js/collide.js"></script>
+<script defer src="js/stream.js"></script>
+<script defer src="js/assets.js"></script>
+<script defer src="js/procgen.js"></script>
+<script defer src="js/road.js"></script>
+<script defer src="js/landmarks.js"></script>
+<script defer src="js/input.js"></script>
+<script defer src="js/player.js"></script>
+<script defer src="js/camera.js"></script>
+<script defer src="js/run.js"></script>
+<script defer src="js/rings.js"></script>
+<script defer src="js/pickups.js"></script>
+<script defer src="js/bugs.js"></script>
+<script defer src="js/guns.js"></script>
+<script defer src="js/twists.js"></script>
+<script defer src="js/twists/early.js"></script>
+<script defer src="js/twists/late.js"></script>
+<script defer src="js/heroes/solar.js"></script>
+<script defer src="js/heroes/rbm.js"></script>
+<script defer src="js/heroes/toaster.js"></script>
+<script defer src="js/heroes/loom1.js"></script>
+<script defer src="js/heroes/turbine.js"></script>
+<script defer src="js/heroes/tower_sim.js"></script>
+<script defer src="js/heroes/bunker_coin.js"></script>
+<script defer src="js/heroes/percolator.js"></script>
+<script defer src="js/heroes/dts02.js"></script>
+<script defer src="js/heroes/threesat.js"></script>
+<script defer src="js/heroes/lean_svm.js"></script>
+<script defer src="js/heroes/lean_svm_jit.js"></script>
+<script defer src="js/ending.js"></script>
+<script defer src="js/ui/sevenseg.js"></script>
+<script defer src="js/ui/hud.js"></script>
+<script defer src="js/ui/card.js"></script>
+<script defer src="js/ui/codex.js"></script>
+<script defer src="js/ui/menus.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/ghost.js"></script>
+<script defer src="js/autopilot.js"></script>
+<script defer src="js/debug.js"></script>
+<script defer src="js/boot.js"></script>
+</body>
+</html>

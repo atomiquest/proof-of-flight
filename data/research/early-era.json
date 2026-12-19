@@ -1,0 +1,646 @@
+[
+  {
+    "name": "rust-brotli",
+    "summary": "Anatoly's fork of dropbox/rust-brotli, Daniel Reiter Horn's Rust port of the C Brotli compressor and decompressor that can be built without the Rust standard library (the README pitches it for decompressing inside a kernel; Cargo.toml adds embedded devices). At the fork's HEAD, an upstream commit from 2017-07-20, the repo's own code is mostly the encoder in src/enc/, with decompression re-exported from the separate brotli-decompressor crate; no branch has commits by Anatoly.",
+    "detail": "Next to src/ sits corrosion/: 17 machine-translated Rust files for the encoder (encode.rs, block_splitter.rs and others) full of *mut/*const pointers, plus a corrosion/postprocess/ copy rewritten by uncorrode.py, a 165-line regex script that turns pointer parameters into references or slices and .offset() calls into indexing, and strips unsafe; upstream commits such as 'rerun corrode with updated encode code' (2017-03-29) record running the corrode C-to-Rust translator on the encoder.",
+    "quote": "Direct no-stdlib port of the C brotli decompressor to Rust",
+    "firstCommit": "2016-04-16",
+    "lastCommit": "2017-07-20",
+    "commitCount": 290,
+    "lastCommitAuthor": "Daniel Reiter Horn",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "src/lib.rs",
+      "src/enc/",
+      "corrosion/",
+      "uncorrode.py"
+    ],
+    "gameHook": "A no-stdlib vault level built on the README's manual-memory recipe: the player must preallocate fixed memory pools before a SECCOMP-style lock seals the room, after which the Brotli decompressor relic has to unpack the loot with no further 'syscalls' (shop trips) allowed.",
+    "sources": [
+      "README.md",
+      "Cargo.toml",
+      "src/lib.rs",
+      "uncorrode.py",
+      "corrosion/encode.rs and corrosion/postprocess/encode.rs (heads)",
+      "git ls-tree -r -l HEAD",
+      "rust-brotli-hist: git log --all (authors, branches), git log --grep corrode, git log -- corrosion uncorrode.py"
+    ]
+  },
+  {
+    "name": "websocket",
+    "summary": "Anatoly's fork of gorilla/websocket, the Gorilla project's Go implementation of the WebSocket protocol (RFC 6455), written mostly by Gary Burd (163 of 222 master commits), with chat, command, echo, file-watch and Autobahn example programs. The fork has a single branch, master, with no commits by Anatoly; it ends at an upstream merge from 2017-07-18.",
+    "detail": "The README's comparison table says the Gorilla package passes the Autobahn Test Suite server tests and can receive fragmented messages, send close messages and send pings/receive pongs, all marked 'No' for golang.org/x/net/websocket; RFC 7692 compression is marked 'Experimental'.",
+    "quote": "The package API is stable.",
+    "firstCommit": "2013-10-16",
+    "lastCommit": "2017-07-18",
+    "commitCount": 222,
+    "lastCommitAuthor": "Gary Burd",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "conn.go",
+      "client.go",
+      "server.go",
+      "examples/chat/"
+    ],
+    "gameHook": "A WebSocket relay tower modeled on the chat example: its hub broadcasts every message to all connected clients, pings each client every 54 seconds, and drops any client that has not answered with a pong within 60 seconds or whose send queue is full.",
+    "sources": [
+      "README.md",
+      "AUTHORS",
+      "examples/chat/README.md",
+      "examples/chat/hub.go",
+      "examples/chat/client.go (ping/pong constants)",
+      "git ls-tree HEAD (root, examples/)",
+      "websocket-hist: git log --all (authors, branches, HEAD merge)"
+    ]
+  },
+  {
+    "name": "keras-rl",
+    "summary": "Anatoly's fork of keras-rl/keras-rl, Matthias Plappert's Python library of deep reinforcement learning agents (DQN, Double DQN, DDPG, NAF, CEM, Dueling DQN, Deep SARSA) for Keras that works with OpenAI Gym. Anatoly added one small change to the fork's master.",
+    "detail": "His commit 80c78ee ('initialize the step value', dated 2017-03-27 UTC) adds a start_step=0 argument to Agent.fit in rl/core.py and sets self.step = start_step instead of 0; because self.step drives LinearAnnealedPolicy's epsilon schedule, the DQN warm-up and target-network updates, and fit runs while self.step < nb_steps, a resumed run can continue those schedules instead of restarting them. It reached master as pull request #1 (branch start_step), merged 2017-03-26 (US Pacific time).",
+    "quote": "so you can watch it learn. How cool is that?",
+    "firstCommit": "2016-07-02",
+    "lastCommit": "2017-03-26",
+    "commitCount": 193,
+    "lastCommitAuthor": "anatoly yakovenko",
+    "ownWorkOnFork": true,
+    "keyPaths": [
+      "rl/core.py",
+      "rl/agents/dqn.py",
+      "examples/dqn_cartpole.py",
+      "assets/breakout.gif",
+      "README.md"
+    ],
+    "gameHook": "A rival agent that learns live with DQN, clumsy at first and visibly better each episode (the README's 'watch it learn'), and that keeps its step count, and with it its decaying exploration rate, when it returns in a later level, as the fork's start_step tweak allows.",
+    "sources": [
+      "README.md",
+      "git show 80c78ee (rl/core.py diff)",
+      "git show 3398917 (merge)",
+      "rl/core.py, rl/policy.py, rl/agents/dqn.py (grep self.step / agent.step)",
+      "git ls-tree HEAD (root, rl/, examples/, assets/)",
+      "keras-rl-hist: git log --all (authors, branches)"
+    ]
+  },
+  {
+    "name": "corrode",
+    "summary": "Anatoly's fork of jameysharp/corrode, Jamey Sharp's Haskell program that reads a C source file and prints an equivalent Rust module meant to keep the original's behavior, ABI and structure; much of its source is literate Markdown (Main.md, C.md, CFG.md, built through markdown-unlit via .lhs symlinks). The fork's master ends at an upstream commit from 2017-03-14, and Anatoly's three commits sit on a side branch named debug.",
+    "detail": "On the debug branch (2017-03-22 to 2017-03-23) he added Debug.Trace logging around corrode's translation of C break statements and for-loops in C.md and around break handling in CFG.md, plus a 32-line test.c that breaks out of a loop over a 12-element clusters array after a memmove; the same week, rust-brotli's upstream log (he forked that too) has a 2017-03-22 commit about 'the missing break to be avoided by corrode' in cluster.rs.",
+    "quote": "its output is only as safe as the input was",
+    "firstCommit": "2016-05-05",
+    "lastCommit": "2017-03-14",
+    "commitCount": 371,
+    "lastCommitAuthor": "Jamey Sharp",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "Main.md",
+      "src/Language/Rust/Corrode/C.md",
+      "src/Language/Rust/Corrode/CFG.md",
+      "test.c (branch debug)"
+    ],
+    "gameHook": "A transmutation forge that turns C relics into Rust statement by statement, in the original order; a mistranslated break becomes a bug the player hunts down with trace lanterns, as on Anatoly's debug branch.",
+    "sources": [
+      "README.md",
+      "corrode.cabal",
+      "git ls-tree -r -l HEAD (.lhs symlinks)",
+      "git show 6ff12d2, e2a430f, add65c7 (branch debug)",
+      "e2a430f:test.c",
+      "corrode-hist: git log --all, merge-base of debug and master",
+      "rust-brotli-hist: git log --grep corrode"
+    ]
+  },
+  {
+    "name": "options",
+    "summary": "A Haskell backtest of an options strategy on SPY: Options.hs parses a CSV of daily SPY option quotes (spy_options.1.7.2005.to.12.28.2009.r.csv, not in the repo) and simulates buying put spreads from a $100,000 account. The repo began on 2017-01-31 as YFO.hs, an aeson parser for a saved Yahoo Finance SPY option-chain JSON (test.json); on 2017-02-18 that was replaced by Options.hs and yields.txt, a daily US Treasury yield table (1990 to 2017-02-03) that the code never reads.",
+    "detail": "Each trading day Options.hs first closes any spread with under 14 days to expiry, worth more than 55% of its maximum value (strike gap times contracts) or worth nothing, then spends 0.1% of its cash on new spreads that buy the put struck at 85% of SPY's price rounded up to $5 and sell the one at 80% rounded down to $5, using the first expiry at least 300 days out (Alg (0.85, 0.8) 300 0.001 0.55).",
+    "quote": "",
+    "firstCommit": "2017-01-31",
+    "lastCommit": "2017-02-19",
+    "commitCount": 31,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "Options.hs",
+      "options.cabal",
+      "yields.txt",
+      "Makefile"
+    ],
+    "gameHook": "A crash-insurance shield bought a sliver at a time: each in-game day the player may spend 0.1% of their gold on a put spread that gains value as the market index falls from 85% toward 80% of its purchase-day price, capped at that 5% gap, and is cashed in automatically once it is worth over 55% of the cap or nears expiry.",
+    "sources": [
+      "Options.hs",
+      "options.cabal",
+      "Makefile",
+      "yields.txt (head, tail, line count)",
+      "979f177:YFO.hs",
+      "e55219f:YFO.hs, e55219f:yfo.cabal, e55219f:test.json (head)",
+      "git ls-tree for every commit",
+      "git log"
+    ]
+  },
+  {
+    "name": "mesos",
+    "summary": "Anatoly's fork of d2iq-archive/mesos, a GitHub mirror of Apache Mesos (659 branches, 273 of them DC/OS lines named dcos-*), the C++ cluster manager that runs frameworks such as Hadoop, Jenkins, Spark and Aurora on a shared pool of nodes. The fork's master ends at an upstream commit from 2017-02-15, and Anatoly's two commits are on a side branch named vfork.",
+    "detail": "The vfork branch ('test' on 2017-02-16 and 'Vfork.' on 2017-02-17) starts from the tip of the DC/OS branch dcos-mesos-1.2.0-rc1 (a 2017-02-09 commit), not from master, and makes two one-line changes in libprocess, replacing fork() with vfork() in the Subprocess::ChildHook::SUPERVISOR hook (3rdparty/libprocess/src/subprocess.cpp) and in defaultClone (3rdparty/libprocess/include/process/posix/subprocess.hpp).",
+    "quote": "Apache Mesos is a cluster manager that provides efficient resource isolation",
+    "firstCommit": "2011-04-27",
+    "lastCommit": "2017-02-15",
+    "commitCount": 11454,
+    "lastCommitAuthor": "Jay Guo",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "src/",
+      "3rdparty/libprocess/",
+      "3rdparty/libprocess/src/subprocess.cpp (branch vfork)",
+      "3rdparty/libprocess/include/process/posix/subprocess.hpp (branch vfork)"
+    ],
+    "gameHook": "A cloning power with the two modes from the vfork branch: fork spawns an independent copy of the hero, while vfork spawns it faster by sharing the hero's memory but freezes the original until the copy starts its own program or exits.",
+    "sources": [
+      "README.md",
+      "git ls-tree HEAD",
+      "mesos-hist: git show 22424322 and b7e33ba6 (branch vfork)",
+      "mesos-hist: git log --all author search, git branch -r (counts), git log origin/vfork",
+      "mesos-hist: git branch -r --contains dc01a786, git rev-parse origin/dcos-mesos-1.2.0-rc1"
+    ]
+  },
+  {
+    "name": "dcos",
+    "summary": "Anatoly's fork of dcos/dcos, the Python 3 build and release tooling that assembles installers for DC/OS ('The Datacenter Operating System') from component packages such as Mesos, Marathon and AdminRouter. His 20 commits in the fork re-pin the git refs of the minuteman and navstar packages, and one of them is on master.",
+    "detail": "His only master commit, 'Minuteman support for named vips in metric tags.' (2016-10-10), changes one line, the pinned git ref of https://github.com/dcos/minuteman.git in packages/minuteman/buildinfo.json, and reached master through 'Merge #852' (2016-10-24); upstream folded the minuteman package into navstar on 2016-12-15, so that file is gone at HEAD. Of his 19 side-branch commits, 0c36222 on minuteman-ipvs (2016-10-26) also makes the minuteman service create a dummy network interface named minuteman and load the ip_vs_wlc kernel module before it starts.",
+    "quote": "Unlike traditional operating systems, DC/OS spans multiple machines within a network",
+    "firstCommit": "2016-04-18",
+    "lastCommit": "2017-01-04",
+    "commitCount": 1786,
+    "lastCommitAuthor": "lingmann",
+    "ownWorkOnFork": true,
+    "keyPaths": [
+      "README.md",
+      "packages/",
+      "pkgpanda/",
+      "gen/",
+      "packages/navstar/buildinfo.json"
+    ],
+    "gameHook": "A datacenter operating-system hub where the player bundles component packages (Mesos, Marathon, AdminRouter) into one bootstrap tarball and upgrades a component by re-pinning its git ref, as Anatoly's 20 commits do for the minuteman virtual-IP service and navstar.",
+    "sources": [
+      "README.md",
+      "git ls-tree HEAD (root, packages/)",
+      "packages/navstar/buildinfo.json",
+      "dcos-hist: git show --stat and diffs of Anatoly's 20 commits (all branches)",
+      "dcos-hist: git branch -a --contains, git log --ancestry-path 26e5368..master",
+      "dcos-hist: git show --stat 3ccbe9c (minuteman folded into navstar)",
+      "docs/admin-ports.md, gen/dcos-config.yaml (grep minuteman)"
+    ]
+  },
+  {
+    "name": "toaster",
+    "summary": "A small C library and tutorial README for 'incremental failure injection': every error check goes through a TEST/CHECK goto macro, and a counter makes the 1st, then 2nd, then 3rd check fail on successive runs of a test until it passes, so every error path is exercised. It pairs this with gcov coverage, valgrind leak checks and dlsym(RTLD_NEXT) mocks of socket() and bind().",
+    "detail": "In the README's unix-socket example, injecting failures raises gcov's 'Taken at least once' branch coverage from 50.00% to 84.62% of 52 branches and line coverage from 89.80% to 100% of 49 lines, with the test finally passing at test count 17; the Makefile's coverage rule fails the build unless gcov reports 100% of lines and branches executed.",
+    "quote": "inject errors into every possible error condition",
+    "firstCommit": "2016-12-30",
+    "lastCommit": "2017-01-17",
+    "commitCount": 27,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "README.md",
+      "inc/toaster.h",
+      "src/toaster.c",
+      "src/test.c",
+      "Makefile"
+    ],
+    "gameHook": "A failure-injection gauntlet named Toaster: each replay of a level makes the next checkpoint fail (first, then second, then third) until the player's route survives every injected fault, mirroring toaster_run_max's rising counter.",
+    "sources": [
+      "README.md",
+      "inc/toaster.h",
+      "src/toaster.c",
+      "src/test.c",
+      "Makefile",
+      "git ls-tree -r -l HEAD",
+      "git log --graph"
+    ]
+  },
+  {
+    "name": "tcp_metrics",
+    "summary": "An empty repository: it has no commits, no branches, no files and no description.",
+    "detail": "git clone warns 'You appear to have cloned an empty repository' and git ls-remote lists no refs. The name does appear elsewhere: dcos-erlang-bootstrap's Makefile sets PACKAGE ?= tcp_metrics in that repo's only commit (2016-10-07), the same date the profile listing gives as tcp_metrics' last update.",
+    "quote": "",
+    "firstCommit": null,
+    "lastCommit": null,
+    "commitCount": 0,
+    "lastCommitAuthor": null,
+    "ownWorkOnFork": null,
+    "keyPaths": [],
+    "gameHook": "A sealed, empty room on the map labeled tcp_metrics that exists by name only; its one clue is the Makefile in the neighboring dcos-erlang-bootstrap room, which still names it as the package to build.",
+    "sources": [
+      "git clone into tcp_metrics-hist (empty-repository warning)",
+      "git ls-remote (no refs)",
+      "dcos-erlang-bootstrap: Makefile",
+      "repos-listing.json",
+      "commit-message search of the other clones (no mention of tcp_metrics)"
+    ]
+  },
+  {
+    "name": "dcos-erlang-bootstrap",
+    "summary": "A one-commit skeleton of build and test tooling for an Erlang project (rebar3, a CircleCI config and Basho's tools.mk) with no source code. Its Makefile names the package tcp_metrics, the name of his empty tcp_metrics repo, which the listing shows last updated the same day.",
+    "detail": "The single commit ('first commit', 2016-10-07) holds only Makefile, circle.yml (builds Erlang/OTP 19.0 with kerl, converts coverage with covertool -appname urilib, a name used nowhere else in the repo, and uploads it to codecov), rebar.config (lager 3.2.1 and eper 0.97.1, with a trailing comma after the last dependency), tools.mk and a 731,282-byte rebar3 binary whose blob (636691f) is identical to the rebar3 Anatoly added on his gen_socket branches.",
+    "quote": "",
+    "firstCommit": "2016-10-07",
+    "lastCommit": "2016-10-07",
+    "commitCount": 1,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "Makefile",
+      "circle.yml",
+      "rebar.config",
+      "rebar3",
+      "tools.mk"
+    ],
+    "gameHook": "A scaffolding kit item that instantly raises the frame of a new Erlang building (build file, CI recipe, bundled rebar3 tool) but leaves the inside empty, its signs still naming other buildings (tcp_metrics, urilib).",
+    "sources": [
+      "Makefile",
+      "circle.yml",
+      "rebar.config",
+      "tools.mk (header)",
+      "git ls-tree -r -l HEAD",
+      "git log",
+      "gen_socket-hist: git ls-tree 12de596 rebar3 and 8ee2944 rebar3"
+    ]
+  },
+  {
+    "name": "weight-loss",
+    "summary": "Anatoly's fork of arielf/weight-loss, Ariel Faigon's write-up and scripts about losing weight with a low-carb, ketosis-oriented diet guided by machine learning: daily morning weights plus a log of the previous day's foods and habits are converted for vowpal wabbit to rank what drives weight up or down. The fork has no commits by Anatoly on any branch.",
+    "detail": "In the README's sample vowpal wabbit output, 'sleep' has the strongest weight-loss score (-0.7369, -100.00%) and 'nosleep' the strongest weight-gain score (+0.6654, 90.29%); the training label is the change in morning weight over the previous 24 hours.",
+    "quote": "Our sleeping time is our longest daily fasting time.",
+    "firstCommit": "2016-07-09",
+    "lastCommit": "2016-10-02",
+    "commitCount": 143,
+    "lastCommitAuthor": "ariel faigon",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "lifestyle-csv2vw",
+      "weight.2015.csv",
+      "vw-varinfo2",
+      "date-weight.r"
+    ],
+    "gameHook": "A sleep-and-diet stat system where each night's sleep acts as a fast that sheds weight, while pickups carry the README's learned effects (sleep and olive oil lower weight, nosleep and bread raise it).",
+    "sources": [
+      "README.md (full)",
+      "git ls-tree HEAD",
+      "weight-loss-hist: git log --all (authors, branches)"
+    ]
+  },
+  {
+    "name": "gen_socket",
+    "summary": "Anatoly's fork of travelping/gen_socket, Andreas Schultz's Erlang socket interface (a C NIF plus an Erlang driver) for creating gen_tcp/gen_udp sockets with special properties, such as a gen_udp socket that talks netlink to the Linux kernel or a gen_tcp unix-domain socket. The fork's master ends at an upstream commit from 2016-09-20; Anatoly's 17 commits are on two side branches.",
+    "detail": "On branch fix/socket_leak (15 commits, 2016-09-20 to 2016-09-23) he made c_src/gen_socket_nif.c wrap each socket in a NIF resource whose destructor, rsrc_sock_dtor, closes the file descriptor once Erlang drops the handle. Branch anatoly/enif_thread_epoll adds two commits (2016-09-28) sketching an epoll thread that would notify Erlang with enif_send, but nothing calls poll_thread_init and the draft would not compile as written (it calls realloc with one argument). His dcos fork's anatoly/fix-socket-leak branch has 'actually try the upgraded gen_socket' (2016-09-21).",
+    "quote": "gen_udp socket that talks netlink to the linux kernel",
+    "firstCommit": "2011-12-07",
+    "lastCommit": "2016-09-20",
+    "commitCount": 22,
+    "lastCommitAuthor": "Andreas Schultz",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "c_src/gen_socket_nif.c",
+      "c_src/gen_socket_drv.c",
+      "src/gen_socket.erl",
+      "test/gen_socket_SUITE.erl"
+    ],
+    "gameHook": "Self-sealing socket gates: each gate is bound to a handle and closes itself the moment the player lets go of that handle, as rsrc_sock_dtor does on the fix/socket_leak branch; one gate type talks straight to the kernel over netlink.",
+    "sources": [
+      "README.md",
+      "git ls-tree -r HEAD",
+      "gen_socket-hist: git log --all, git branch -a --contains",
+      "gen_socket-hist: git diff --stat 052a85e 851cee0 and 052a85e 8ee2944",
+      "git show f9e562c",
+      "851cee0:c_src/gen_socket_nif.c (rsrc_sock_dtor, resource calls)",
+      "8ee2944:c_src/gen_socket_nif.c (poll thread)",
+      "dcos-hist: git show 2188f43"
+    ]
+  },
+  {
+    "name": "distcc",
+    "summary": "Anatoly's fork of distcc/distcc, Martin Pool's front end to gcc that distributes C and C++ compile jobs across machines on a network, including the 'pump' mode added by Google engineers that also distributes preprocessing. The fork has no commits by Anatoly on any branch; its git history begins on 2008-03-28 with klarlund's 'Initial submission' of the Google-era code, and fergus.henderson wrote 195 of the 406 master commits.",
+    "detail": "Per the README, plain distcc sends the complete preprocessed source of each job to volunteer machines that only need the distccd daemon and a compiler, with no shared filesystem, synchronized clocks or matching headers; pump mode (distcc 3.0) also moves preprocessing to the servers but needs them to have the same system headers as the client.",
+    "quote": "three machines are 2.6 times faster than one",
+    "firstCommit": "2008-03-28",
+    "lastCommit": "2016-08-16",
+    "commitCount": 406,
+    "lastCommitAuthor": "Thomas Thorne",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "README.pump",
+      "src/",
+      "include_server/",
+      "pump.in"
+    ],
+    "gameHook": "A volunteer compile farm: the player ships preprocessed source to helper machines running distccd, and each added helper speeds up building (three machines about 2.6 times faster than one), with pump mode offloading the preprocessing too.",
+    "sources": [
+      "README.md",
+      "git ls-tree HEAD",
+      "distcc-hist: git log --all (authors, branches), git log --reverse HEAD"
+    ]
+  },
+  {
+    "name": "erlang99",
+    "summary": "Erlang solutions to the opening list exercises of the same problem set as his scala-99 repo (last, penultimate, nth, reverse, nelems, palindrome, flatten, compress, group), packaged as a rebar3 OTP library whose README is the unchanged template.",
+    "detail": "All nine functions and their nine EUnit test generators live in src/erlang99.erl; group/1 is tested but missing from the export list, and the Makefile's loop target reruns the tests whenever a file changes, using fswatch.",
+    "quote": "",
+    "firstCommit": "2016-08-19",
+    "lastCommit": "2016-08-22",
+    "commitCount": 13,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "src/erlang99.erl",
+      "src/erlang99.app.src",
+      "Makefile",
+      "rebar.config",
+      "README.md"
+    ],
+    "gameHook": "A shrine of nine list trials (last, penultimate, nth, reverse, nelems, palindrome, flatten, compress, group), each sealed by an EUnit test; the ninth, group, is tested but not exported, so it can only be reached from inside the shrine.",
+    "sources": [
+      "README.md",
+      "Makefile",
+      "rebar.config",
+      "src/erlang99.erl",
+      "src/erlang99.app.src",
+      "LICENSE (header)",
+      "git ls-tree -r -l HEAD",
+      "git log"
+    ]
+  },
+  {
+    "name": "scala",
+    "summary": "An empty sbt project template for Scala 2.11.7 with ScalaCheck testing, scoverage coverage and sbt-assembly jar packaging configured; it contains no code.",
+    "detail": "Both source files, src/main/scala/main.scala and src/test/scala/main.scala, are 0 bytes and build.sbt names the project 'empty'; its .gitignore is byte-identical (blob c58d83b) to those of mesos-edsl, scoogle and scala-99, and its project/plugins.sbt (sbt-scoverage 1.3.5, plus sbt-assembly 0.14.3 added in the last commit) matches mesos-edsl's.",
+    "quote": "",
+    "firstCommit": "2016-05-12",
+    "lastCommit": "2016-08-09",
+    "commitCount": 3,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "build.sbt",
+      "project/plugins.sbt",
+      "src/main/scala/main.scala",
+      "src/test/scala/main.scala",
+      ".gitignore"
+    ],
+    "gameHook": "A blank template stone that, when placed, creates an empty build site already wired for tests, coverage and packaging, ready for the player to fill.",
+    "sources": [
+      "build.sbt",
+      "project/plugins.sbt",
+      "git ls-tree -r -l HEAD",
+      "git log --stat",
+      "git ls-tree HEAD .gitignore project/plugins.sbt in mesos-edsl, scoogle, scala-99"
+    ]
+  },
+  {
+    "name": "mesos-edsl",
+    "summary": "A small Scala embedded DSL for scripting Apache Mesos schedulers: a monad called SchedulerM carries scheduler state and errors so steps such as register, wait for offers, launch a task, check that it is running and read its output can be chained in for-expressions. The README likens it to a greedy recursive-descent parser over Mesos events.",
+    "detail": "The README's example script asks for a 10-CPU, 2048 MB task running `uname -a` and uses orElse to fall back to a 1-CPU, 128 MB task; edsl.scala defines SchedulerM as an error-plus-state monad stack over a Trampoline, built on cats 0.6.0 and the Mesos 0.28.1 Java API.",
+    "quote": "Like a greedy parser, any changes to the state cannot be backtracked.",
+    "firstCommit": "2016-05-12",
+    "lastCommit": "2016-07-27",
+    "commitCount": 61,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "README.md",
+      "notes.md",
+      "src/main/scala/edsl.scala",
+      "src/main/scala/scheduler.scala",
+      "build.sbt"
+    ],
+    "gameHook": "A scheduler spellbook where Mesos actions (register, gather offers, launch, await running, read output, shut down) are chained like a script with orElse fallbacks, and an event once consumed can never be taken back.",
+    "sources": [
+      "README.md",
+      "notes.md",
+      "build.sbt",
+      "src/main/scala/edsl.scala (head)",
+      "git ls-tree -r -l HEAD",
+      "git log"
+    ]
+  },
+  {
+    "name": "PrefixSumFramework",
+    "summary": "Anatoly's fork of larioj/PrefixSumFramework, Jesus Larios Murillo's example Apache Mesos framework in Scala that computes a parallel prefix sum, split into a scheduler, a custom executor and a domain-specific state tracker. The fork's master has no commits by Anatoly; his single README fix is on a side branch.",
+    "detail": "PrefixSum.scala feeds the numbers 1 to 128 to the scheduler; PrefixSumState pads the input to a power of two and keeps a binary tree in an array of 2n-1 nodes, handing out each step as a WorkItem(id, x, y) that an executor on a Mesos agent answers with x + y. Anatoly's commit on branch patch-1 (2016-07-14) only closes an unterminated ``` in the README's run command.",
+    "quote": "Watch as it does cool things",
+    "firstCommit": "2016-06-28",
+    "lastCommit": "2016-07-06",
+    "commitCount": 30,
+    "lastCommitAuthor": "Jesus Larios Murillo",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "src/main/scala/PrefixSumScheduler.scala",
+      "src/main/scala/PrefixSumExecutor.scala",
+      "src/main/scala/PrefixSumState.scala",
+      "target/scala-2.11/PrefixSumFramework-assembly-1.0.jar"
+    ],
+    "gameHook": "A prefix-sum relay puzzle: a scheduler tower hands pairs of numbers from a binary tree built over 1 to 128 to executor drones on outlying nodes, each returning x + y, until every running total is filled in.",
+    "sources": [
+      "README.md",
+      "build.sbt",
+      "src/main/scala/PrefixSum.scala",
+      "src/main/scala/PrefixSumState.scala (head)",
+      "src/main/scala/PrefixSumExecutor.scala",
+      "git ls-tree -r -l HEAD",
+      "PrefixSumFramework-hist: git show ec7dd9f (branch patch-1), git log --all"
+    ]
+  },
+  {
+    "name": "prep",
+    "summary": "A set of classic algorithm exercises in C: a binary min-heap, Dijkstra's shortest paths, Prim's minimum spanning tree, Floyd-Warshall all-pairs shortest paths and a doubling-step parallel prefix sum. The Makefile runs assert-based checks for the heap, Dijkstra and the prefix sum; the Prim's and Floyd-Warshall functions in graph.c are never called.",
+    "detail": "graph.c checks the heap-driven Dijkstra against a brute-force relaxation on a random 10-node graph with 50 edges of weight 1 to 10 (repeated 5 times), and prefix.c computes a 64-element prefix sum in 6 doubling steps, asserting each entry equals i*(i+1)/2.",
+    "quote": "",
+    "firstCommit": "2016-03-20",
+    "lastCommit": "2016-07-08",
+    "commitCount": 7,
+    "lastCommitAuthor": "anatoly yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "graph.c",
+      "heap.c",
+      "heap.h",
+      "heap_u.c",
+      "prefix.c"
+    ],
+    "gameHook": "A route-planning map table whose Dijkstra pathfinder is checked against a brute-force scout on a random 10-node, 50-edge map, with Prim's spanning tree and Floyd-Warshall as alternate route spells that were written but never tested.",
+    "sources": [
+      "Makefile",
+      "graph.c",
+      "heap.c",
+      "heap.h",
+      "heap_u.c",
+      "prefix.c",
+      "git ls-tree -r -l HEAD",
+      "git log --stat"
+    ]
+  },
+  {
+    "name": "scoogle",
+    "summary": "A one-commit sbt setup for running a Scaps search web service (sbt plugin org.scala-search:scaps-sbt 0.7-SNAPSHOT) over a chosen set of Scala libraries; it holds build files and configuration but no Scala source.",
+    "detail": "build.sbt asks Scaps to index ScalaCheck 1.13.0, cats 0.6.0 and Mesos 0.28.1, the same three libraries mesos-edsl's build.sbt depends on, plus scala-library and scala-refactoring 0.6.2; application.conf serves the web service on port 8080 with explain-scores on (port 80 and scores off in application-prod.conf).",
+    "quote": "",
+    "firstCommit": "2016-07-08",
+    "lastCommit": "2016-07-08",
+    "commitCount": 1,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "build.sbt",
+      "project/plugins.sbt",
+      "src/main/resources/application.conf",
+      "src/main/resources/application-prod.conf",
+      "src/main/resources/logback.xml"
+    ],
+    "gameHook": "A library search kiosk that answers 'where is the function I need?' queries over the cats, Mesos and ScalaCheck libraries that the mesos-edsl scheduler spells are built from.",
+    "sources": [
+      "build.sbt",
+      "project/plugins.sbt",
+      "project/build.properties",
+      "src/main/resources/application.conf",
+      "src/main/resources/application-prod.conf",
+      "git ls-tree -r -l HEAD",
+      "git log",
+      "mesos-edsl: build.sbt"
+    ]
+  },
+  {
+    "name": "scala-99",
+    "summary": "Scala solutions to list exercises of the classic '99 problems' set, from last, penultimate and nth through run-length encoding, duplicate, rotate, removeAt and insertAt, stopping at range, with commit messages counting progress ('up to p13', 'up to p15', 'p17'). Each solution is checked with ScalaCheck property tests.",
+    "detail": "src/main/scala/scala-99.scala defines 24 functions (including helpers such as flip and groupByN), and the test file's 22 ScalaCheck properties run them on random lists, some against Scala's built-in List methods (Scala99.reverse(a) == a.reverse, Scala99.length(a) == a.length) and others as round trips (Scala99.unrle(Scala99.rle(a)) == a).",
+    "quote": "",
+    "firstCommit": "2016-04-12",
+    "lastCommit": "2016-05-06",
+    "commitCount": 16,
+    "lastCommitAuthor": "Anatoly Yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "src/main/scala/scala-99.scala",
+      "src/test/scala/scala-99.scala",
+      "build.sbt",
+      "project/plugins.sbt"
+    ],
+    "gameHook": "A ladder of list trials (run-length encode, rotate, slice, insertAt, range) where each answer is judged by a swarm of random lists, either against the built-in 'oracle' List methods or by undoing it, as when decoding an encoded list must give the original back.",
+    "sources": [
+      "build.sbt",
+      "project/plugins.sbt",
+      "src/main/scala/scala-99.scala",
+      "src/test/scala/scala-99.scala",
+      "git ls-tree -r -l HEAD",
+      "git log"
+    ]
+  },
+  {
+    "name": "rbm",
+    "summary": "A Haskell library built on the Repa array package that implements restricted Boltzmann machines trained with contrastive divergence and multi-layer perceptrons trained with back-propagation, with an MNIST digit-recognition example that records its learning as animated GIFs. At 54 stars on the listing it is the most-starred repo in this group.",
+    "detail": "Data/Matrix.hs declares empty types I (input nodes), H (hidden nodes) and B (batches) that tag every matrix so mismatched multiplications fail to compile; the README's MNIST table reports output/label correlations between 0.9697 and 0.9934 for every digit after 250k mini-batches of 5 at a 0.01 learning rate.",
+    "quote": "for each digit run the network backward",
+    "firstCommit": "2015-02-28",
+    "lastCommit": "2016-01-27",
+    "commitCount": 248,
+    "lastCommitAuthor": "anatoly yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "README.md",
+      "Data/RBM.hs",
+      "Data/Matrix.hs",
+      "Data/DNN/Trainer.hs",
+      "results/rbm1.gif"
+    ],
+    "gameHook": "A dreaming neural-net oracle that, run backward, paints ghostly digits 0 to 9 which sharpen into recognizable numbers as the player feeds it training batches, like the README's back-propagation animation (results/bp13.gif).",
+    "sources": [
+      "README.md",
+      "rbm.cabal",
+      "Data/Matrix.hs (type declarations)",
+      "git ls-tree -r -l HEAD",
+      "git log",
+      "repos-listing.json (stars)"
+    ]
+  },
+  {
+    "name": "haste-compiler",
+    "summary": "Anatoly's fork of valderman/haste-compiler, Anton Ekblad's Haste compiler from Haskell to JavaScript, which also offers a type-safe client-server framework, WebSockets/WebStorage/Canvas support and simple JavaScript interop. The fork's master ends at an upstream commit from 2015-05-18; Anatoly's GHC 7.10.1 port is on a side branch.",
+    "detail": "His one commit, 68ab481 'Add support for 7.10.1' (2015-05-19, branch ghc-7.10.1), drops haste-compiler.cabal's ghc < 7.10 upper bound, removes the OverlappingInstances extension from libraries/haste-lib/src/Haste/Any.hs, and gives five instances in Haste/Foreign.hs per-instance OVERLAPPING/OVERLAPPABLE pragmas for GHC 7.10 and later (an #if __GLASGOW_HASKELL__ < 710 branch keeps the old form); it also gives runtests.sh's mktemp calls explicit templates.",
+    "quote": "A compiler to generate JavaScript code from Haskell.",
+    "firstCommit": "2012-01-25",
+    "lastCommit": "2015-05-18",
+    "commitCount": 1279,
+    "lastCommitAuthor": "Anton Ekblad",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.md",
+      "src/",
+      "libraries/haste-lib/src/Haste/Foreign.hs",
+      "haste-compiler.cabal",
+      "examples/"
+    ],
+    "gameHook": "A translation gate that turns typed Haskell runes into small JavaScript programs so they can run in the browser world, where they can use Canvas and WebSockets.",
+    "sources": [
+      "README.md (first 60 lines)",
+      "git ls-tree HEAD (root, examples/)",
+      "haste-compiler-hist: git show 68ab481 (branch ghc-7.10.1)",
+      "haste-compiler-hist: git log --all (authors, branches)"
+    ]
+  },
+  {
+    "name": "solar",
+    "summary": "A small browser N-body simulation titled 'Newtons law of planets': plain JavaScript integrates Newtonian gravity between the sun, earth, moon (luna) and jupiter and draws them on a 2D canvas, with a ?bodies= URL parameter to choose which bodies to include.",
+    "detail": "index.js advances the system one day per step (secondsPerFrame = 60*60*24), stepping every 1000/60 ms, with G = 6.673e-11 and real masses (sun 1.989e30 kg, earth 5.972e24 kg), starting from positions in AU and velocities in AU per day; it updates each velocity before its position and labels every body with its distance in AU from the first body, on which the view is centered. index.html loads three.js r69, but no version of index.js uses it.",
+    "quote": "Newtons law of planets",
+    "firstCommit": "2014-12-26",
+    "lastCommit": "2015-03-08",
+    "commitCount": 16,
+    "lastCommitAuthor": "anatoly yakovenko",
+    "ownWorkOnFork": null,
+    "keyPaths": [
+      "index.js",
+      "index.html",
+      "README.md",
+      "Makefile"
+    ],
+    "gameHook": "An orrery level where the sun, earth, luna and jupiter pull the player's ship with Newtonian gravity as each frame advances the solar system by one simulated day.",
+    "sources": [
+      "README.md",
+      "Makefile",
+      "index.html",
+      "index.js",
+      "git ls-tree -r -l HEAD",
+      "git log",
+      "git grep THREE in every commit"
+    ]
+  },
+  {
+    "name": "aws",
+    "summary": "Anatoly's fork of aristidb/aws, Aristid Breitkreuz's Haskell bindings for Amazon Web Services, covering S3, SQS, SES, SimpleDB, IAM and EC2 instance metadata. The fork has no commits by Anatoly on any branch; its master ends at upstream's 0.8.4 release (2013-12-30).",
+    "detail": "Its core abstraction is the Transaction typeclass, which pairs one request record with one response record for a single HTTP request to AWS, and each command gets its own Aws.<Service>.Commands.<Command> module; the README's note for release 0.8.4 lists compatibility with http-conduit 2.0.",
+    "quote": "The ultimate goal is to support all Amazon Web Services.",
+    "firstCommit": "2010-10-08",
+    "lastCommit": "2013-12-30",
+    "commitCount": 643,
+    "lastCommitAuthor": "Aristid Breitkreuz",
+    "ownWorkOnFork": false,
+    "keyPaths": [
+      "README.org",
+      "Aws/Core.hs",
+      "Aws/S3/",
+      "aws.cabal",
+      "Examples/GetObject.hs"
+    ],
+    "gameHook": "A cloud-ops terminal where every action is a single Transaction (one request, one response) sent to a service such as S3 storage or SQS queues, for example fetching an object from a bucket.",
+    "sources": [
+      "README.org",
+      "aws.cabal (header)",
+      "git ls-tree HEAD (root, Aws/, Aws/Ec2, Aws/Iam, Examples/)",
+      "aws-hist: git log --all (authors, branches, tags)"
+    ]
+  }
+]

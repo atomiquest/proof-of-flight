@@ -1,0 +1,21 @@
+[
+["clip", "title", 0, 108, 0, "Title screen: paper gliders over the percolator slab", []],
+["clip", "title", 192, 285, 12, "Start and the dive onto the road", [[210, "ui", -4, 1.0], [212, "jump", -9, 0.8]]],
+["card", "card-repos", 60, 8, "Card: 63 public repositories"],
+["clip", "solar", 0, 150, 8, "Lambda Reef: the 2014 year gate, solar's sun and the gravity sling", []],
+["card", "card-years", 57, 8, "Card: 2013 to 2026, in the order they were started"],
+["clip", "toaster", 213, 288, 0, "Cluster Canyon: the toaster's failure-injection doors", []],
+["clip", "loom", 30, 118, 0, "The Era III gate into The Loom", []],
+["clip", "loom", 148, 232, 10, "loom-1: the road re-weaves into a hash chain", []],
+["card", "card-stars", 57, 8, "Card: 1,177 real stars"],
+["clip", "percolator", 156, 270, 8, "Proof Coast: percolator's star strands and fork shower", []],
+["clip", "pcli", 0, 66, 0, "Twist: percolator-cli's keepers", []],
+["clip", "bips", 8, 72, 0, "Twist: bips' proposal slivers", []],
+["card", "card-sorry", 57, 8, "Card: every hit is a sorry"],
+["clip", "gpu", 48, 112, 8, "Twist: solana-perf-libs' GPU lanes, with a sorry", []],
+["clip", "leansvm", 22, 100, 0, "lean-svm's compile tunnel: Lean 4", []],
+["clip", "leansvm", 172, 222, 0, "lean-svm: LCNF IR", []],
+["clip", "leansvm", 322, 400, 0, "lean-svm: sBPF v3", []],
+["clip", "ending", 304, 600, 8, "The tip at sunrise: the console print, QED, and the pull-back", [[311, "land", -2, 1.0], [458, "era", -3, 1.0], [466, "era", -3, 1.26], [474, "era", -3, 1.5], ["ticks", 312, 456, 3, "tick", -16]]],
+["card", "card-end", 150, 20, "End card"]
+]

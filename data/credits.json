@@ -1,0 +1,541 @@
+{
+ "sounds": [
+  {
+   "file": "sounds/pickup.mp3",
+   "copyOf": "library/platformer-coin.mp3",
+   "use": "star; fork shower",
+   "kit": "Starter Kit 3D Platformer",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+   "originalPath": "sounds/coin.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/coin.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30",
+    "file": "README.md",
+    "line": 30
+   }
+  },
+  {
+   "file": "sounds/bugbreak.mp3",
+   "copyOf": "library/platformer-break.mp3",
+   "use": "armoured hit, toaster panel, slab and door bursts; fork shower",
+   "kit": "Starter Kit 3D Platformer",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+   "originalPath": "sounds/break.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/break.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30",
+    "file": "README.md",
+    "line": 30
+   }
+  },
+  {
+   "file": "sounds/fail.mp3",
+   "copyOf": "library/platformer-fall.mp3",
+   "use": "proof failed (0 pips); fault latch (display blanks)",
+   "kit": "Starter Kit 3D Platformer",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+   "originalPath": "sounds/fall.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/fall.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer/blob/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/README.md?plain=1#L30",
+    "file": "README.md",
+    "line": 30
+   }
+  },
+  {
+   "file": "sounds/shoot.mp3",
+   "copyOf": "library/fps-blaster.mp3",
+   "use": "auto-fire (Bolt, Spec)",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/blaster.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/bugpop.mp3",
+   "copyOf": "library/fps-enemy_destroy.mp3",
+   "use": "bug popped; seal sweep",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/enemy_destroy.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_destroy.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/hurt.mp3",
+   "copyOf": "library/fps-enemy_hurt.mp3",
+   "use": "sorry (hit)",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/enemy_hurt.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_hurt.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/ui.mp3",
+   "copyOf": "library/fps-weapon_change.mp3",
+   "use": "language ring, gun swap; admit with sorry; UI confirm",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/weapon_change.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/weapon_change.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/impact.mp3",
+   "copyOf": "library/racing-impact.mp3",
+   "use": "auto-fire (Pulse); sorry (hit); era gate; hero start; toaster door",
+   "kit": "Starter Kit Racing",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-Racing",
+   "originalPath": "audio/impact.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/impact.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L64",
+    "file": "README.md",
+    "line": 64
+   }
+  },
+  {
+   "file": "sounds/ambience.mp3",
+   "copyOf": "library/city-ambience.mp3",
+   "use": "ambience bed",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/ambience.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/ambience.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/gate.mp3",
+   "copyOf": "library/city-placement-a.mp3",
+   "use": "ring commit; extra ring / bonus hoop",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/placement-a.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-a.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/era.mp3",
+   "copyOf": "library/match3-tile-match.mp3",
+   "use": "streak tier up; year gate; era gate; hero success, SAT, signed, recovered, golden ticket; seal sweep",
+   "kit": "Starter Kit Match-3",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3",
+   "originalPath": "sounds/tile-match.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-match.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44",
+    "file": "README.md",
+    "line": 44
+   }
+  },
+  {
+   "file": "sounds/gate-b.mp3",
+   "copyOf": "library/city-placement-b.mp3",
+   "use": "ring commit",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/placement-b.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-b.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/gate-c.mp3",
+   "copyOf": "library/city-placement-c.mp3",
+   "use": "ring commit",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/placement-c.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-c.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/gate-d.mp3",
+   "copyOf": "library/city-placement-d.mp3",
+   "use": "ring commit",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/placement-d.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/placement-d.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/miss.mp3",
+   "copyOf": "library/city-removal-a.mp3",
+   "use": "ring missed (axiom); prune wall, socket gate shut",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/removal-a.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-a.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/tick.mp3",
+   "copyOf": "library/city-toggle.mp3",
+   "use": "auto-fire (Proof); keypad, word gates, console typing; UI focus move",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/toggle.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/toggle.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/rotate.mp3",
+   "copyOf": "library/city-rotate.mp3",
+   "use": "codex open / close",
+   "kit": "Starter Kit City Builder",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+   "originalPath": "sounds/rotate.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/sounds/rotate.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-City-Builder/blob/4535092b740b378b700efd9df9e27a631815b84a/README.md?plain=1#L70",
+    "file": "README.md",
+    "line": 70
+   }
+  },
+  {
+   "file": "sounds/tileland.mp3",
+   "copyOf": "library/match3-tile-land.mp3",
+   "use": "mote; JIT tiles, hash tiles, conveyor",
+   "kit": "Starter Kit Match-3",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3",
+   "originalPath": "sounds/tile-land.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-land.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44",
+    "file": "README.md",
+    "line": 44
+   }
+  },
+  {
+   "file": "sounds/swap.mp3",
+   "copyOf": "library/match3-tile-swap.mp3",
+   "use": "auto-fire (Thunk); rollback; loom-1 re-weave",
+   "kit": "Starter Kit Match-3",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3",
+   "originalPath": "sounds/tile-swap.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-swap.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Match-3/blob/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/README.md?plain=1#L44",
+    "file": "README.md",
+    "line": 44
+   }
+  },
+  {
+   "file": "sounds/jump.mp3",
+   "copyOf": "library/fps-jump_a.mp3",
+   "use": "solar sling launch; boost start",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/jump_a.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_a.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/hop.mp3",
+   "copyOf": "library/fps-jump_c.mp3",
+   "use": "auto-fire (Splash); toaster door",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/jump_c.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/jump_c.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/land.mp3",
+   "copyOf": "library/fps-land.mp3",
+   "use": "landing at the tip",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/land.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/land.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/attack.mp3",
+   "copyOf": "library/fps-enemy_attack.mp3",
+   "use": "exploit latches",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/enemy_attack.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/enemy_attack.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/repeater.mp3",
+   "copyOf": "library/fps-blaster_repeater.mp3",
+   "use": "compile_farm shots",
+   "kit": "Starter Kit FPS",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-FPS",
+   "originalPath": "sounds/blaster_repeater.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/sounds/blaster_repeater.ogg",
+   "author": "Kenney",
+   "authorUrl": "https://www.kenney.nl",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "Assets included in this package (2D sprites, 3D models and sound effects) are [CC0 licensed](https://creativecommons.org/publicdomain/zero/1.0/)",
+    "url": "https://github.com/KenneyNL/Starter-Kit-FPS/blob/185fd2326d74a5cf858cffc616f87cf9696f9cc0/README.md?plain=1#L47",
+    "file": "README.md",
+    "line": 47
+   }
+  },
+  {
+   "file": "sounds/skid.mp3",
+   "copyOf": "library/racing-skid.mp3",
+   "use": "tower_sim lane switch",
+   "kit": "Starter Kit Racing",
+   "kitUrl": "https://github.com/KenneyNL/Starter-Kit-Racing",
+   "originalPath": "audio/skid.ogg",
+   "originalUrl": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/audio/skid.ogg",
+   "author": "Landeplage",
+   "authorUrl": "https://github.com/Landeplage",
+   "license": "CC0 1.0",
+   "licenseId": "CC0-1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": {
+    "quote": "The skid sound effect was made by [Landeplage](https://github.com/Landeplage) and is also CC0 licensed",
+    "url": "https://github.com/KenneyNL/Starter-Kit-Racing/blob/2f2e5f2646dda89cb21d4e8539bab60c6e955dc8/README.md?plain=1#L66",
+    "file": "README.md",
+    "line": 66
+   }
+  }
+ ],
+ "software": [
+  {
+   "name": "Three.js r128",
+   "license": "MIT",
+   "url": "https://github.com/mrdoob/three.js",
+   "licenseLine": "Copyright 2010-2021 Three.js Authors",
+   "licenseUrl": "https://github.com/mrdoob/three.js/blob/r128/LICENSE",
+   "files": [
+    "cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+    "cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"
+   ]
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Atkinson Hyperlegible",
+   "license": "SIL Open Font License 1.1",
+   "via": "Google Fonts"
+  },
+  {
+   "name": "Space Grotesk",
+   "license": "SIL Open Font License 1.1",
+   "via": "Google Fonts"
+  },
+  {
+   "name": "JetBrains Mono",
+   "license": "SIL Open Font License 1.1",
+   "via": "Google Fonts"
+  }
+ ],
+ "models": "3D models made for this game in Blender 4.0.2.",
+ "data": "Public repository listing of github.com/aeyakovenko read 2026-12-19, and facts from reading each repository's git history.",
+ "disclaimer": {
+  "text": "Unofficial fan game built from the public repositories of github.com/aeyakovenko. Not affiliated with or endorsed by their author.",
+  "linkText": "github.com/aeyakovenko",
+  "url": "https://github.com/aeyakovenko"
+ }
+}
